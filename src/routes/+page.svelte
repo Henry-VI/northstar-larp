@@ -10,7 +10,7 @@
             <h1 class="origin-center transition-transform duration-300 ease-in-out text-8xl hover:skew-6 text-white pb-10">Larpatime</h1>
             <h2 class="text-xl text-white">The easiest way to flex on your friends about how much you code!</h2>
             <a href="/login">
-            <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5">Log in with Hack Club Auth</button>
+            <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5 cursor-pointer">Log in with Hack Club Auth</button>
             </a>
             <div class="w-fit flex flex-wrap gap-5 items-stretch flex-row ml-auto mr-auto">
             <div class="bg-white dark:bg-gray-800 rounded-lg px-6 py-8 shadow-xl ring-gray-900/5 max-w-[300px] pt-3">
