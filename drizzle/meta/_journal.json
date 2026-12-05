@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1796496435600,
+      "tag": "0000_charming_sentinel",
+      "breakpoints": true
+    }
+  ]
+}
