@@ -28,7 +28,6 @@ export const actions: Actions = {
 			await db.insert(users).values({
 				name,
 				email: placeholderEmail,
-				comments: '',
 				hrs: '0',
 				friends: ''
 			});

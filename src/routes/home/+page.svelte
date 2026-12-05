@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Chart from 'chart.js/auto';
 	import type { ActionData, PageData } from './$types';
+    import { enhance } from '$app/forms';
 
 	interface FriendRow {
 		id: string | number;
@@ -73,30 +74,50 @@
 	</div>
 
 	{#if showAddFriend}
-		<div class="pl-10 pt-10">
-			<form method="POST" class="flex flex-wrap gap-3 items-center bg-gray-800 p-4 rounded-lg w-fit">
-				<label for="name" class="sr-only">Name</label>
-				<input
-					id="name"
-					name="name"
-					type="text"
-					value={form?.name ?? ''}
-					placeholder="Enter a name"
-					required
-					class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
-				/>
-				<button type="submit" class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer">
-					Send to MySQL
-				</button>
-			</form>
-		</div>
-	{/if}
+	<div class="pl-10 pt-10">
+		<form
+			method="POST"
+			use:enhance
+			class="flex flex-wrap gap-3 items-center bg-gray-800 p-4 rounded-lg w-fit"
+		>
+			<label for="userId" class="sr-only">User</label>
+			<select
+				id="userId"
+				name="userId"
+				required
+				class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
+			>
+				{#each usersList as user (user.id)}
+					<option value={user.id}>{user.name} ({user.email})</option>
+				{/each}
+			</select>
 
-	{#if form?.error}
-		<p class="pl-10 pt-4 text-red-400">{form.error}</p>
-	{:else if form?.success}
-		<p class="pl-10 pt-4 text-green-400">Saved "{form.name}" to MySQL.</p>
-	{/if}
+			<label for="friendEmail" class="sr-only">Friend Email</label>
+			<input
+				id="friendEmail"
+				name="friendEmail"
+				type="email"
+				value={form?.friendEmail ?? ''}
+				placeholder="friend@example.com"
+				required
+				class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
+			/>
+
+			<button
+				type="submit"
+				class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
+			>
+				Add Friend
+			</button>
+		</form>
+	</div>
+{/if}
+
+{#if form?.error}
+	<p class="pl-10 pt-4 text-red-400">{form.error}</p>
+{:else if form?.success}
+	<p class="pl-10 pt-4 text-green-400">Added {form.friendEmail} to friend list.</p>
+{/if}
 
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
 		{#each usersList as user (user.id)}
@@ -117,7 +138,6 @@
 							<p>ID: {user.id}</p>
 							<p>Name: {user.name}</p>
 							<p>Email: {user.email}</p>
-							<p>Comments: {user.comments ?? ''}</p>
 							<p>Hours: {user.hrs}</p>
 							<p>Friends: {user.friends ?? ''}</p>
 						</div>
