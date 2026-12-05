@@ -1,4 +1,4 @@
-import { mysqlTable, int, varchar, timestamp } from 'drizzle-orm/mysql-core';
+import { mysqlTable, int, varchar, text, timestamp } from 'drizzle-orm/mysql-core';
 
 export const users = mysqlTable('users', {
   id: int('id').primaryKey().autoincrement(),
@@ -6,6 +6,6 @@ export const users = mysqlTable('users', {
   email: varchar('email', { length: 255 }).notNull().unique(),
   comments: varchar('comments', { length: 100 }).notNull(),
   hrs: varchar('hrs', { length: 100 }).notNull(),
+  friends: text('friends').notNull(),
 });
 
-// stores: id, name, email addr, usr comments, and hours spent (i hope)
