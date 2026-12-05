@@ -3,6 +3,25 @@
 
 import { CLIENT_SECRET } from "$app/env/private"
 import type { PageServerLoad } from './$types';
+import { db } from '#lib/server/db/index.js';
+import { users } from '#lib/server/db/schema.js';
+
+
+async function createUser(name: string, email: string) {
+    console.log(name)
+    console.log(email)
+    const [result] = await db
+    .insert(users)
+    .values({
+        name: name ?? "",
+        email: email ?? "",
+        hrs: "0",
+        friends: ""
+    })
+    .$returningId();
+
+    return result;
+}
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
     console.log("FROGS ARE NEAT AND COOL AND AWESOME AND IF THIS DOESN'T RUN I'M GONNA BE ~~SAD~~ OKAY")
@@ -30,14 +49,32 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     console.log(response_data)
     console.log(response.status)
     console.log(response_data.access_token)
-    cookies.set("token", String(response_data.access_token), {
-        maxAge: 15775866 // spooky magic number I pulled out of my ass
+    if (response_data.access_token) {
+        cookies.set("token", String(response_data.access_token), {
+            maxAge: 15775866 // spooky magic number I pulled out of my ass
+        })
+    }
+    console.log("wowza")
+    const userInfo = await fetch("https://auth.hackclub.com/api/v1/me", {
+        method: "GET",
+        headers: {
+            "Authorization": "Bearer " + cookies.get("token")
+        }
     })
+    const userData = await userInfo.json()
+    console.log(userData.identity.first_name)
+    console.log(userData)
+    createUser(userData.identity.first_name + " " + userData.identity.last_name, userData.identity.primary_email)
 
     return {
         response: response_data
     };
 }
+
+// hackatime
+// 2jH_bDQRcdeQ4N8vO2z1kUmgQ6q3ZPOwDH6qvjAsrKo
+
+
 
 /*
 {
