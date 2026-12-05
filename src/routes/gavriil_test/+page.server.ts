@@ -4,8 +4,13 @@ import { users } from '#lib/server/db/schema';
 import { db } from '#lib/server/db/index';
 
 export const load: PageServerLoad = async () => {
-  const rows = await db.select().from(users);
-  return { users: rows };
+  try {
+    const rows = await db.select().from(users);
+    return { users: rows };
+  } catch (err) {
+    console.error('DB LOAD ERROR:', err);
+    return { users: [] };
+  }
 };
 
 export const actions: Actions = {
@@ -19,13 +24,21 @@ export const actions: Actions = {
 
     const placeholderEmail = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '.')}-${Date.now()}@example.local`;
 
-    await db.insert(users).values({
-      name,
-      email: placeholderEmail,
-      comments: '',
-      hrs: '0'
-    });
-
-    return { success: true, name };
+    try {
+      await db.insert(users).values({
+        name,
+        email: placeholderEmail,
+        comments: '',
+        hrs: '0',
+        friends: ''
+      });
+      return { success: true, name };
+    } catch (err) {
+      console.error('DB INSERT ERROR:', err);
+      return fail(500, {
+        name,
+        error: err instanceof Error ? err.message : 'Database insert failed.'
+      });
+    }
   }
 };
