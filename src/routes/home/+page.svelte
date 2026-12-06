@@ -2,7 +2,7 @@
     import Chart from 'chart.js/auto';
 	import type { ActionData, PageData } from './$types';
 	import { enhance } from '$app/forms';
-
+	let highest_hrs = 0;
 	interface FriendRow {
 		id: string | number;
 		name: string;
@@ -16,7 +16,11 @@
 	let showAddFriend = $state(false);
 
 	let usersList = $derived<FriendRow[]>((data.users ?? []) as FriendRow[]);
-
+	for (const user of usersList) {
+  		if (parseInt(String(user.hrs), 10) > highest_hrs) {
+			highest_hrs = parseInt(String(user.hrs));
+		}
+	}
 	let canvasEl: HTMLCanvasElement;
 
 	$effect(() => {
@@ -157,7 +161,7 @@
 							/>
 							<span class="text-lg">{user.name}</span>
 							</span>
-							<progress id="file" value="70" max="100">70%</progress>
+							<progress id="file" value="{(parseInt(String(user.hrs))/highest_hrs)*100}" max="100"></progress>
 						</td>
 						<td class="px-6 py-4 text-right font-semibold text-green-400">{user.hrs} hrs</td>
 						<td class="px-6 py-4">0</td>
@@ -175,7 +179,7 @@
 	</div>
 	<div class="p-5 pb-7.5 pt-5 flex flex-row justify-between items-center">
     </div>
-    <div class="flex flex-col mt-10">
+    <div class="flex flex-col">
         <div class="flex flex-row justify-between"><h2 class="text-start">Your Hours</h2><h2 class="text-gray-500">24hrs 30m</h2></div>
         <canvas bind:this={canvasEl}></canvas>
     </div>
