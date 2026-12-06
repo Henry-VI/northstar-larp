@@ -209,7 +209,7 @@
 							>
 								{user.hrs} hrs
 							</td>
-							<td class="px-6 py-4">{user.friends!.length-1}</td> <!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
+							<td class="px-6 py-4">{user.friends!.length}</td> <!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
 							<td class="px-6 py-4">{user.streak}</td>
 						</tr>
 					{:else}
