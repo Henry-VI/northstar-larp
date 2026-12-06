@@ -139,7 +139,7 @@
 				<div class="shrink-0">
 					<img
 						class="w-30 h-30 rounded-md"
-						src="src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
+						src="/src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
 						alt="Default avatar"
 					/>
 					<h3 class="text-gray-900 dark:text-white mt-5 font-medium tracking-tight text-lg">
@@ -188,7 +188,7 @@
 							>
 								<span class="flex flex-row gap-3">
 									<img
-										src="src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
+										src="/src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
 										alt={user.name}
 										class="w-8 h-8 rounded-full object-cover"
 									/>
