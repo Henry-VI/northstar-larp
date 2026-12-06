@@ -2,6 +2,8 @@
 	import Chart from "chart.js/auto";
 	import type { ActionData, PageData } from "./$types";
 	import { enhance } from "$app/forms";
+	import bg from '#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg';
+	import addfriend from '#lib/assets/addfriend.svg';
 	let highest_hrs = 0;
 	interface FriendRow {
 		id: string | number;
@@ -82,7 +84,7 @@
 				class="px-2 text-black bg-green-400 rounded-md flex flex-row cursor-pointer"
 			>
 				<img
-					src="/src/lib/assets/addfriend.svg"
+					src={addfriend}
 					width="20"
 					height="20"
 					alt="add friend"
@@ -188,7 +190,7 @@
 							>
 								<span class="flex flex-row gap-3">
 									<img
-										src="/src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
+										src={bg}
 										alt={user.name}
 										class="w-8 h-8 rounded-full object-cover"
 									/>

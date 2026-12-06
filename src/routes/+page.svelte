@@ -1,8 +1,12 @@
+<script>
+    import bg from '#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg';
+</script>
+
 <!-- Made by chase (GGX404) with HATE -->
 <div class="bg-gray-800 h-screen">
     <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-gray-800">
     <img 
-            src="/src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
+            src={bg}
             alt="Mountain background"
             class="absolute inset-0 w-full h-full object-cover scale-150 sm:scale-125 md:scale-100 transition-transform duration-300"
         />
