@@ -32,7 +32,7 @@ export const actions: Actions = {
 	default: async ({ request }) => {
 		const formData = await request.formData();
 		const targetEmail = String(formData.get('userEmail') ?? '').trim().toLowerCase();
-		const newEmail = String(formData.get('friendEmail') ?? '').trim().toLowerCase();
+		const newEmail = String(formData.get('name') ?? '').trim().toLowerCase();
 
 		if (!targetEmail || !targetEmail.includes('@')) {
 			return fail(400, {

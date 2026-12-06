@@ -72,50 +72,31 @@
 			</button>
 		</div>
 	</div>
-	<hr class="border-blue-400 mx-3 mb-10" />
-    <div class="h-10 p-10 pb-7.5 pt-5 flex flex-row justify-between items-center ml-auto mr-auto flex-wrap">
-	<div class="h-10 p-5 pb-7.5 pt-5 flex flex-row justify-between items-center">
-        
-		<h1 class="text-2xl">Friends:</h1>
-		<div class="pl-10 pt-5 {showAddFriend ? 'block' : 'hidden'}" id="target-box">
-			<form
-				method="POST"
-				use:enhance
-				class="flex flex-wrap gap-3 items-center bg-gray-800 p-4 rounded-lg w-fit"
-			>
-				<label for="friendEmail" class="sr-only">Friend Email</label>
-				<input
-					id="friendEmail"
-					name="friendEmail"
-					type="email"
-					value={form?.friendEmail ?? ''}
-					placeholder="friend@example.com"
-					required
-					class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
-				/>
-
-				<button
-					type="submit"
-					class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
-				>
-					Add Friend
-				</button>
-			</form>
+	
 		
-        </div>
+	<hr class="border-blue-400 mx-3 mb-10" />
+	
+    <div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
+	<div class="w-screen flex {showAddFriend ? 'opacity-100' : 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"><div class="px-3 py-2 bg-blue-400 rounded-md"><input
+				id="friendEmail"
+				name="friendEmail"
+				type="email"
+				value={form?.friendEmail ?? ''}
+				placeholder="friend@example.com"
+				required
+				class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
+			/>
 
-		{#if form?.error}
-			<p class="pl-10 pt-4 text-red-400">{form.error}</p>
-		{:else if form?.success}
-			<p class="pl-10 pt-4 text-green-400">Added {form.friendEmail} to friend list.</p>
-		{/if}
+			<button
+				type="submit"
+				class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
+			>
+				Add Friend
+			</button>
 	</div>
-    <div class="flex flex-col justify-between">
-        <div class="flex flex-row justify-between"><h2 class="text-start">Your Hours</h2><h2 class="text-gray-500">24hrs 30m</h2></div>
-        <canvas bind:this={canvasEl}></canvas>
-    </div>
-    </div>
-
+	</div>
+	
+<!-- 
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
 		{#each usersList as user (user.id)}
 			<label
@@ -123,7 +104,7 @@
 			>
 				<input type="checkbox" class="peer sr-only" />
 
-				<!-- Left Column: Avatar & Name -->
+				
 				<div class="shrink-0">
 					<img
 						class="w-30 h-30 rounded-md"
@@ -136,7 +117,6 @@
 					<h1 class="text-red-600">• recording now</h1>
 				</div>
 
-				<!-- Right Column: Smoothly expands horizontally -->
 				<div
 					class="grid grid-cols-[0fr] opacity-0 pl-0 peer-checked:grid-cols-[1fr] peer-checked:opacity-100 peer-checked:pl-6 transition-all duration-300 ease-out"
 				>
@@ -152,7 +132,52 @@
 				</div>
 			</label>
 		{/each}
+	</div> -->
+	<div class="w-full flex-1 min-w-0 overflow-x-auto rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
+		<table class="w-full text-left border-collapse">
+			<thead class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30">
+				<tr>
+					<th scope="col" class="px-6 py-4">Rank</th>
+					<th scope="col" class="px-6 py-4">Name</th>
+					<th scope="col" class="px-6 py-4 text-right">Hours</th>
+					<th scope="col" class="px-6 py-4">Friends</th>
+					<th scope="col" class="px-6 py-4">Streak</th>
+				</tr>
+			</thead>
+		<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
+				{#each usersList as user (user.id)}
+					<tr class="hover:bg-gray-800/50 transition-colors">
+						<td class="px-8">hi</td>
+						<td class="px-6 py-4 font-medium flex gap-3 flex-col">
+							<span class="flex flex-row gap-3">
+							<img
+								src="src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
+								alt={user.name}
+								class="w-8 h-8 rounded-full object-cover"
+							/>
+							<span class="text-lg">{user.name}</span>
+							</span>
+							<progress id="file" value="70" max="100">70%</progress>
+						</td>
+						<td class="px-6 py-4 text-right font-semibold text-green-400">{user.hrs} hrs</td>
+						<td class="px-6 py-4">0</td>
+						<td class="px-6 py-4">-1</td>
+					</tr>
+				{:else}
+					<tr>
+						<td colspan="4" class="px-6 py-8 text-center text-gray-500">
+							No friends added yet.
+						</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
 	</div>
-
-
+	<div class="p-5 pb-7.5 pt-5 flex flex-row justify-between items-center">
+    </div>
+    <div class="flex flex-col mt-10">
+        <div class="flex flex-row justify-between"><h2 class="text-start">Your Hours</h2><h2 class="text-gray-500">24hrs 30m</h2></div>
+        <canvas bind:this={canvasEl}></canvas>
+    </div>
+    </div>
 </div>
