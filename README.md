@@ -1,56 +1,22 @@
-# sv
+# Larpatime: The hackatime plugin that lets you flex
+Ever got bored of the hackatime leaderboards? Didnt want AI coders and people you didn't know ruining the competitive spirit to beat your friends?
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+<h3>Try Larpatime! Our website allows you to follow your friends and see their hours (like hakatime), but adds cool new features:</h3>
+  
+  - Get notified when your friends start working (don't fall behind!)
+  - Create groups; invite your friends, creating a private group so you don't have to scroll through the leaderboards to find each other
+  - Set your own rules; Don't want vibe coders? Stop people from using vibe coded hours! (tbd)
+  - And other features to be announced...
 
-## Creating a project
+No install is necessary! Once we finish, we will publish this to a web page so everyone can use it regardless of platform. Connects directly to your hackatime account.
 
-If you're seeing this, you've probably already done this step. Congrats!
+<h2>Updates:</h2>
 
-```sh
-# create a new project
-npx sv create my-app
-```
+<h4>December 5th, 2026</h4>
+<img width="1045" height="362" alt="image" src="https://github.com/user-attachments/assets/1573f95f-a58a-4d35-ac08-4e253c78ccda" />
 
-To recreate this project with the same configuration:
+Begun work on Larpatime! No feature has been completed yet, but the basic web design and database (kind of) are in the works.
 
-```sh
-# recreate this project
-npx sv@1.7.1 create --template minimal --types ts --add tailwindcss="plugins:none" drizzle="database:mysql+mysql:mysql2+docker:no" --install npm .
-```
 
-## Adding features
 
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Made by Henry, Gavriil, and Chase for the [Hack Club](https://www.hackclub.com) community.
