@@ -1,12 +1,12 @@
-import { mysqlTable, mysqlSchema, AnyMySqlColumn, primaryKey, unique, int, varchar } from "drizzle-orm/mysql-core"
+import { mysqlTable, mysqlSchema, AnyMySqlColumn, primaryKey, unique, int, varchar, text } from "drizzle-orm/mysql-core"
 import { sql } from "drizzle-orm"
 
 export const users = mysqlTable("users", {
 	id: int().autoincrement().notNull(),
 	name: varchar({ length: 100 }).notNull(),
 	email: varchar({ length: 255 }).notNull(),
-	comments: varchar({ length: 100 }).notNull(),
 	hrs: varchar({ length: 100 }).notNull(),
+	friends: text().notNull()
 },
 (table) => [
 	primaryKey({ columns: [table.id], name: "users_id"}),

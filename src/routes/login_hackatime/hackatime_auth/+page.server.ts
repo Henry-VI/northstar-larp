@@ -68,7 +68,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     //console.log(userData.identity.first_name)
     console.log(userData)
     console.log(hoursData)
-    createUser(userData.github_username, userData.emails[0], String(hoursData.total_seconds/60/60))
+    createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed()))
 
     return {
         response: response_data
