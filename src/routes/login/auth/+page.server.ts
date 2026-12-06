@@ -2,22 +2,19 @@ import { HACKATIME_CLIENT_SECRET } from "$app/env/private"
 import type { PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { users } from '#lib/server/db/schema.js';
+import { eq } from "drizzle-orm";
 
 async function doesUserExist(email: string) {
-    const result = await db.select({
-        db_email: users.email
-    })
-    .from(users)
-    //const db_other_email = result[1];
-    for (let i = 0; i < result.length; i++) {
-        if (result[i].db_email == email) {
-            return true;
-        }
-    }
-    return false;
+    const result = await db.select()
+        .from(users)
+        .where(eq(users.email, email))
+    console.log(email)
+    console.log(result)
+    console.log(result.length > 0)
+    return result.length > 0;
 }
 
-async function createUser(name: string, email: string, hours: string) {
+async function createUser(name: string, email: string, hours: string, streak: number) {
     console.log(name)
     console.log(email)
     console.log(hours)
@@ -27,7 +24,8 @@ async function createUser(name: string, email: string, hours: string) {
         name: name ?? "",
         email: email ?? "",
         hrs: hours ?? "0",
-        friends: ""
+        friends: [""],
+        streak: streak ?? 0
     })
     .$returningId();
 
@@ -77,13 +75,23 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
             "Authorization": "Bearer " + cookies.get("hackatime_token")
         }
     })
+    const streakInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/streak", {
+        method: "GET",
+        headers: {
+            "Authorization": "Bearer " + cookies.get("hackatime_token")
+        }
+    })
     const userData = await userInfo.json()
     const hoursData = await hoursInfo.json()
+    const streakData = await streakInfo.json()
     //console.log(userData.identity.first_name)
     console.log(userData)
     console.log(hoursData)
-    if (await !doesUserExist(userData.emails[0])) {
-        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)))
+    console.log(streakData)
+
+    if (!(await doesUserExist(userData.emails[0]))) { // bro I'm genuinely gonna kill EVERYONE what the fuck
+        console.log("what the fuck????")
+        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)), streakData.streak_days)
     }
 
     return {

@@ -8,7 +8,8 @@
 		name: string;
 		email: string;
 		hrs: string | number;
-		friends: string | null;
+		friends: string[] | null;
+		streak: number;
 	}
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -173,7 +174,7 @@
 					<tr>
 						<th scope="col" class="px-6 py-4">Rank</th>
 						<th scope="col" class="px-6 py-4">Name</th>
-						<th scope="col" class="px-6 py-4 text-right">Hours</th>
+						<th scope="col" class="px-6 py-4 text-right">Hours (7 day total)</th>
 						<th scope="col" class="px-6 py-4">Friends</th>
 						<th scope="col" class="px-6 py-4">Streak</th>
 					</tr>
@@ -207,7 +208,7 @@
 								{user.hrs} hrs
 							</td>
 							<td class="px-6 py-4">0</td>
-							<td class="px-6 py-4">-1</td>
+							<td class="px-6 py-4">{user.streak}</td>
 						</tr>
 					{:else}
 						<tr>

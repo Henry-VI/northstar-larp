@@ -1,4 +1,4 @@
-import { like, eq } from 'drizzle-orm';
+import { like, eq, sql } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { users } from '#lib/server/db/schema.js';
 import { db } from '#lib/server/db/index.js';
@@ -59,7 +59,7 @@ export const actions: Actions = {
 		const userData = await userInfo.json()
 		const formData = await request.formData();
 		const friendEmail = String(formData.get('friendEmail') ?? '').trim().toLowerCase();
-		await db.update(users).set({friends: users.friends + "," + friendEmail}).where(eq(users.email, userData.emails[0]))
+		await db.update(users).set({friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${friendEmail})`}).where(eq(users.email, userData.emails[0]))
 		const output = await db.select({friends: users.friends}).from(users)
 		for (let i = 0; i<output.length; i++) {
 			console.log(output[i].friends)
