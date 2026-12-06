@@ -3,6 +3,20 @@ import type { PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { users } from '#lib/server/db/schema.js';
 
+async function doesUserExist(email: string) {
+    const result = await db.select({
+        db_email: users.email
+    })
+    .from(users)
+    //const db_other_email = result[1];
+    for (let i = 0; i < result.length; i++) {
+        if (result[i].db_email == email) {
+            return true;
+        }
+    }
+    return false;
+}
+
 async function createUser(name: string, email: string, hours: string) {
     console.log(name)
     console.log(email)
@@ -68,7 +82,9 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     //console.log(userData.identity.first_name)
     console.log(userData)
     console.log(hoursData)
-    createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed()))
+    if (await !doesUserExist(userData.emails[0])) {
+        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed()))
+    }
 
     return {
         response: response_data
