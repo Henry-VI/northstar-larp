@@ -4,15 +4,35 @@ import { users } from '#lib/server/db/schema.js';
 import { db } from '#lib/server/db/index.js';
 import { fail } from '@sveltejs/kit';
 
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ url, cookies }) => {
+	if (cookies.get("hackatime_token")) {
+		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+			method: "GET",
+			headers: {
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const hoursInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/hours", {
+			method: "GET",
+			headers: {
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const userData = await userInfo.json()
+		const hoursData = await hoursInfo.json()
+
+		// update data
+		await db.update(users).set({ hrs: String((hoursData.total_seconds / 60 / 60).toFixed(2)) }).where(eq(users.email, userData.emails[0]))
+	}
+
 	const query = url.searchParams.get('q')?.trim() ?? '';
 
 	try {
 		const rows = query
 			? await db
-					.select()
-					.from(users)
-					.where(like(users.friends, `%${query}%`))
+				.select()
+				.from(users)
+				.where(like(users.friends, `%${query}%`))
 			: await db.select().from(users);
 
 		return {

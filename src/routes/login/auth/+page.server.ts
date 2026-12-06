@@ -83,7 +83,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     console.log(userData)
     console.log(hoursData)
     if (await !doesUserExist(userData.emails[0])) {
-        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed()))
+        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)))
     }
 
     return {
