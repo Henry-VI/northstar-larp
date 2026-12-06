@@ -82,7 +82,7 @@
 				class="px-2 text-black bg-green-400 rounded-md flex flex-row cursor-pointer"
 			>
 				<img
-					src="src/lib/assets/addfriend.svg"
+					src="/src/lib/assets/addfriend.svg"
 					width="20"
 					height="20"
 					alt="add friend"
