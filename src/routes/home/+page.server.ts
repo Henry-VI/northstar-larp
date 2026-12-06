@@ -31,28 +31,38 @@ export const load: PageServerLoad = async ({ url }) => {
 export const actions: Actions = {
 	default: async ({ request }) => {
 		const formData = await request.formData();
-		const rawId = String(formData.get('userId') ?? '').trim();
+		const targetEmail = String(formData.get('userEmail') ?? '').trim().toLowerCase();
 		const newEmail = String(formData.get('friendEmail') ?? '').trim().toLowerCase();
 
-		if (!rawId) {
-			return fail(400, { friendEmail: newEmail, error: 'Select a user first.' });
+		if (!targetEmail || !targetEmail.includes('@')) {
+			return fail(400, {
+				userEmail: targetEmail,
+				friendEmail: newEmail,
+				error: 'Enter a valid user email.'
+			});
 		}
 
 		if (!newEmail || !newEmail.includes('@')) {
-			return fail(400, { friendEmail: newEmail, error: 'Enter a valid email address.' });
+			return fail(400, {
+				userEmail: targetEmail,
+				friendEmail: newEmail,
+				error: 'Enter a valid friend email address.'
+			});
 		}
-
-		const userId = /^\d+$/.test(rawId) ? Number(rawId) : rawId;
 
 		try {
 			const existing = await db
-				.select({ id: users.id, friends: users.friends })
+				.select({ email: users.email, friends: users.friends })
 				.from(users)
-				.where(eq(users.id, userId as never))
+				.where(eq(users.email, targetEmail))
 				.limit(1);
 
 			if (existing.length === 0) {
-				return fail(404, { friendEmail: newEmail, error: 'User not found.' });
+				return fail(404, {
+					userEmail: targetEmail,
+					friendEmail: newEmail,
+					error: 'User not found for that email.'
+				});
 			}
 
 			const currentList = (existing[0].friends ?? '')
@@ -67,17 +77,18 @@ export const actions: Actions = {
 			await db
 				.update(users)
 				.set({ friends: updatedFriends })
-				.where(eq(users.id, userId as never));
+				.where(eq(users.email, targetEmail));
 
 			return {
 				success: true,
+				userEmail: targetEmail,
 				friendEmail: newEmail,
-				updatedUserId: rawId,
 				friends: updatedFriends
 			};
 		} catch (err) {
 			console.error('DB UPDATE FRIENDS ERROR:', err);
 			return fail(500, {
+				userEmail: targetEmail,
 				friendEmail: newEmail,
 				error: err instanceof Error ? err.message : 'Failed to update friend list.'
 			});
