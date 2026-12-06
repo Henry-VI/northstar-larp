@@ -49,69 +49,23 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ request }) => {
-		const formData = await request.formData();
-		const targetEmail = String(formData.get('userEmail') ?? '').trim().toLowerCase();
-		const newEmail = String(formData.get('name') ?? '').trim().toLowerCase();
-
-		if (!targetEmail || !targetEmail.includes('@')) {
-			return fail(400, {
-				userEmail: targetEmail,
-				friendEmail: newEmail,
-				error: 'Enter a valid user email.'
-			});
-		}
-
-		if (!newEmail || !newEmail.includes('@')) {
-			return fail(400, {
-				userEmail: targetEmail,
-				friendEmail: newEmail,
-				error: 'Enter a valid friend email address.'
-			});
-		}
-
-		try {
-			const existing = await db
-				.select({ email: users.email, friends: users.friends })
-				.from(users)
-				.where(eq(users.email, targetEmail))
-				.limit(1);
-
-			if (existing.length === 0) {
-				return fail(404, {
-					userEmail: targetEmail,
-					friendEmail: newEmail,
-					error: 'User not found for that email.'
-				});
+	default: async ({ request, cookies }) => {
+		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+			method: "GET",
+			headers: {
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
 			}
-
-			const currentList = (existing[0].friends ?? '')
-				.split(',')
-				.map((item) => item.trim())
-				.filter(Boolean);
-
-			const alreadyExists = currentList.some((item) => item.toLowerCase() === newEmail);
-			const updatedList = alreadyExists ? currentList : [...currentList, newEmail];
-			const updatedFriends = updatedList.join(', ');
-
-			await db
-				.update(users)
-				.set({ friends: updatedFriends })
-				.where(eq(users.email, targetEmail));
-
-			return {
-				success: true,
-				userEmail: targetEmail,
-				friendEmail: newEmail,
-				friends: updatedFriends
-			};
-		} catch (err) {
-			console.error('DB UPDATE FRIENDS ERROR:', err);
-			return fail(500, {
-				userEmail: targetEmail,
-				friendEmail: newEmail,
-				error: err instanceof Error ? err.message : 'Failed to update friend list.'
-			});
+		})
+		const userData = await userInfo.json()
+		const formData = await request.formData();
+		const friendEmail = String(formData.get('friendEmail') ?? '').trim().toLowerCase();
+		await db.update(users).set({friends: users.friends + "," + friendEmail}).where(eq(users.email, userData.emails[0]))
+		const output = await db.select({friends: users.friends}).from(users)
+		for (let i = 0; i<output.length; i++) {
+			console.log(output[i].friends)
+		}
+		return {
+			success: true
 		}
 	}
-};
+}

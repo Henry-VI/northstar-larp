@@ -26,6 +26,6 @@
 <h2>Saved Rows</h2>
 <ul>
   {#each data.users as user (user.id)}
-    <li>{user.name} — {user.hrs} hrs</li>
+    <li>{user.name} — {user.friends} friends</li>
   {/each}
 </ul>

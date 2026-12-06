@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Chart from 'chart.js/auto';
-	import type { ActionData, PageData } from './$types';
-	import { enhance } from '$app/forms';
+	import Chart from "chart.js/auto";
+	import type { ActionData, PageData } from "./$types";
+	import { enhance } from "$app/forms";
 	let highest_hrs = 0;
 	interface FriendRow {
 		id: string | number;
@@ -17,7 +17,7 @@
 
 	let usersList = $derived<FriendRow[]>((data.users ?? []) as FriendRow[]);
 	for (const user of usersList) {
-  		if (parseInt(String(user.hrs), 10) > highest_hrs) {
+		if (parseInt(String(user.hrs), 10) > highest_hrs) {
 			highest_hrs = parseInt(String(user.hrs));
 		}
 	}
@@ -28,25 +28,37 @@
 
 		const stats = usersList.map((u) => Number(u.hrs) || 0);
 		const chart = new Chart(canvasEl, {
-			type: 'bar',
+			type: "bar",
 			data: {
-				labels: stats.length > 0 ? usersList.map((u) => u.name) : ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+				labels:
+					stats.length > 0
+						? usersList.map((u) => u.name)
+						: [
+								"Red",
+								"Blue",
+								"Yellow",
+								"Green",
+								"Purple",
+								"Orange",
+							],
 				datasets: [
 					{
-						label: 'Hours',
-						data: stats.length > 0 ? [...$state.snapshot(stats)] : [12, 19, 3, 5, 2, 3],
-						borderWidth: 1
-					}
-				]
+						label: "Hours",
+						data:
+							stats.length > 0
+								? [...$state.snapshot(stats)]
+								: [12, 19, 3, 5, 2, 3],
+						borderWidth: 1,
+					},
+				],
 			},
 			options: {
-                
 				scales: {
 					y: {
-						beginAtZero: true
-					}
-				}
-			}
+						beginAtZero: true,
+					},
+				},
+			},
 		});
 
 		return () => chart.destroy();
@@ -54,7 +66,9 @@
 </script>
 
 <div class="bg-mist-950 min-h-screen text-fuchsia-50">
-	<div class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center">
+	<div
+		class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center"
+	>
 		<p class="text-3xl pl-2.5 text-fuchsia-50 font-extrabold">
 			<span class="text-blue-400">Larp</span>atime
 		</p>
@@ -66,7 +80,13 @@
 				onclick={() => (showAddFriend = !showAddFriend)}
 				class="px-2 text-black bg-green-400 rounded-md flex flex-row cursor-pointer"
 			>
-				<img src="src/lib/assets/addfriend.svg" width="20" height="20" alt="add friend" class="pr-0.5" />
+				<img
+					src="src/lib/assets/addfriend.svg"
+					width="20"
+					height="20"
+					alt="add friend"
+					class="pr-0.5"
+				/>
 				Add Friend
 			</button>
 			<button type="button">
@@ -76,31 +96,37 @@
 			</button>
 		</div>
 	</div>
-	
-		
-	<hr class="border-blue-400 mx-3 mb-10" />
-	
-    <div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
-	<div class="w-screen flex {showAddFriend ? 'opacity-100' : 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"><div class="px-3 py-2 bg-blue-400 rounded-md"><input
-				id="friendEmail"
-				name="friendEmail"
-				type="email"
-				value={form?.friendEmail ?? ''}
-				placeholder="friend@example.com"
-				required
-				class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
-			/>
 
-			<button
-				type="submit"
-				class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
-			>
-				Add Friend
-			</button>
-	</div>
-	</div>
-	
-<!-- 
+	<hr class="border-blue-400 mx-3 mb-10" />
+
+	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
+		<form
+			method="POST"
+			class="w-screen flex {showAddFriend
+				? 'opacity-100'
+				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
+		>
+			<div class="px-3 py-2 bg-blue-400 rounded-md">
+				<input
+					id="friendEmail"
+					name="friendEmail"
+					type="email"
+					value={form?.friendEmail ?? ""}
+					placeholder="friend@example.com"
+					required
+					class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
+				/>
+
+				<button
+					type="submit"
+					class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
+				>
+					Add Friend
+				</button>
+			</div>
+		</form>
+
+		<!-- 
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
 		{#each usersList as user (user.id)}
 			<label
@@ -137,51 +163,74 @@
 			</label>
 		{/each}
 	</div> -->
-	<div class="w-full flex-1 min-w-0 overflow-x-auto rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
-		<table class="w-full text-left border-collapse">
-			<thead class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30">
-				<tr>
-					<th scope="col" class="px-6 py-4">Rank</th>
-					<th scope="col" class="px-6 py-4">Name</th>
-					<th scope="col" class="px-6 py-4 text-right">Hours</th>
-					<th scope="col" class="px-6 py-4">Friends</th>
-					<th scope="col" class="px-6 py-4">Streak</th>
-				</tr>
-			</thead>
-		<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
-				{#each usersList as user (user.id)}
-					<tr class="hover:bg-gray-800/50 transition-colors">
-						<td class="px-8">hi</td>
-						<td class="px-6 py-4 font-medium flex gap-3 flex-col">
-							<span class="flex flex-row gap-3">
-							<img
-								src="src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
-								alt={user.name}
-								class="w-8 h-8 rounded-full object-cover"
-							/>
-							<span class="text-lg">{user.name}</span>
-							</span>
-							<progress id="file" value="{(parseInt(String(user.hrs))/highest_hrs)*100}" max="100"></progress>
-						</td>
-						<td class="px-6 py-4 text-right font-semibold text-green-400">{user.hrs} hrs</td>
-						<td class="px-6 py-4">0</td>
-						<td class="px-6 py-4">-1</td>
-					</tr>
-				{:else}
+		<div
+			class="w-full flex-1 min-w-0 overflow-x-auto rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg"
+		>
+			<table class="w-full text-left border-collapse">
+				<thead
+					class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30"
+				>
 					<tr>
-						<td colspan="4" class="px-6 py-8 text-center text-gray-500">
-							No friends added yet.
-						</td>
+						<th scope="col" class="px-6 py-4">Rank</th>
+						<th scope="col" class="px-6 py-4">Name</th>
+						<th scope="col" class="px-6 py-4 text-right">Hours</th>
+						<th scope="col" class="px-6 py-4">Friends</th>
+						<th scope="col" class="px-6 py-4">Streak</th>
 					</tr>
-				{/each}
-			</tbody>
-		</table>
+				</thead>
+				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
+					{#each usersList as user (user.id)}
+						<tr class="hover:bg-gray-800/50 transition-colors">
+							<td class="px-8">hi</td>
+							<td
+								class="px-6 py-4 font-medium flex gap-3 flex-col"
+							>
+								<span class="flex flex-row gap-3">
+									<img
+										src="src/lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg"
+										alt={user.name}
+										class="w-8 h-8 rounded-full object-cover"
+									/>
+									<span class="text-lg">{user.name}</span>
+								</span>
+								<progress
+									id="file"
+									value={(parseInt(String(user.hrs)) /
+										highest_hrs) *
+										100}
+									max="100"
+								></progress>
+							</td>
+							<td
+								class="px-6 py-4 text-right font-semibold text-green-400"
+							>
+								{user.hrs} hrs
+							</td>
+							<td class="px-6 py-4">0</td>
+							<td class="px-6 py-4">-1</td>
+						</tr>
+					{:else}
+						<tr>
+							<td
+								colspan="4"
+								class="px-6 py-8 text-center text-gray-500"
+							>
+								No friends added yet.
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<div
+			class="p-5 pb-7.5 pt-5 flex flex-row justify-between items-center"
+		></div>
+		<div class="flex flex-col">
+			<div class="flex flex-row justify-between">
+				<h2 class="text-start">Your Hours</h2>
+				<h2 class="text-gray-500">24hrs 30m</h2>
+			</div>
+			<canvas bind:this={canvasEl}></canvas>
+		</div>
 	</div>
-	<div class="p-5 pb-7.5 pt-5 flex flex-row justify-between items-center">
-    </div>
-    <div class="flex flex-col">
-        <div class="flex flex-row justify-between"><h2 class="text-start">Your Hours</h2><h2 class="text-gray-500">24hrs 30m</h2></div>
-        <canvas bind:this={canvasEl}></canvas>
-    </div>
-    </div>
 </div>
