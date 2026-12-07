@@ -114,7 +114,7 @@
 						y2="53.8"
 					/><line x1="38.98" y1="46.8" x2="52.98" y2="46.8" />
 				</svg>
-				<p class="mt-0.75">Add Friend</p>
+				<p class="mt-0.75">Friends</p>
 			</button>
 			<button type="button">
 				<span
@@ -161,8 +161,8 @@
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1 bg-green-400 rounded-md hover:bg-green-700 text-black cursor-pointer">Accept</button></td>
-                       <td><button class="p-1 bg-red-500 rounded-md hover:bg-red-700 text-black cursor-pointer">Deny</button></td>
+                       <td><button class="p-1 bg-green-400 rounded-md hover:bg-green-700 text-black cursor-pointer" id="{request}-accept" name="{request}-accept">Accept</button></td>
+                       <td><button class="p-1 bg-red-500 rounded-md hover:bg-red-700 text-black cursor-pointer" id="{request}-deny" name="{request}-deny">Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
