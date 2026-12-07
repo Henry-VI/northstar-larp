@@ -133,7 +133,7 @@
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
 		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
-			<form method="POST" class="px-2">
+			<form method="POST" class="px-2" action="?/addfriend">
 				<input
 					id="friendEmail"
 					name="friendEmail"
