@@ -132,9 +132,8 @@
 				? 'opacity-100'
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
-			<form method="POST">
-			<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
-            <div>
+		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
+			<form method="POST" class="px-2">
 				<input
 					id="friendEmail"
 					name="friendEmail"
@@ -147,11 +146,10 @@
 
 				<button
 					type="submit"
-					class="outline-sky-500 text-sky-500 outline-3 text-xs uppercase font-bold px-4 py-2 rounded-lg hover:outline-sky-700 hover:text-sky-700 ml-4 cursor-pointer"
+					class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
 				>
 					Add Friend
 				</button>
-			</div>
 			</form>
             <hr class="border-blue-400 mt-4">
             <h2 class="text-center text-lg pt-2 text-blue-400">Friend Requests:</h2>
@@ -163,17 +161,17 @@
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1 outline-sky-500 outline-3 font-bold text-xs uppercase text-green-500 rounded-md hover:outline-sky-700 hover:text-green-700 cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
-                       <td><button class="p-1 outline-sky-500 outline-3 font-bold text-xs uppercase rounded-md text-red-500 hover:outline-sky-700 hover:text-red-700 cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
+                       <td><button class="p-1 bg-green-400 rounded-md hover:bg-green-700 text-black cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
+                       <td><button class="p-1 bg-red-500 rounded-md hover:bg-red-700 text-black cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
             </table>
-		</form>
+			</form>
             </div>
-        </div>
-        </div>
-    
+        </div>    
+		</div>
+		</div>
 
 		<!-- 
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
