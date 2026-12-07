@@ -15,7 +15,7 @@
 		recordingNow?: boolean; // for future implementation
 	}
 	let { data, form }: { data: PageData; form: ActionData } = $props();
-
+    let displayFriendRequests = false;
 	let showAddFriend = $state(false);
 	let usersList = $derived(
 			((data.users ?? []) as FriendRow[])
@@ -133,7 +133,8 @@
 				? 'opacity-100'
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
-			<div class="px-3 py-2 bg-blue-400 rounded-md">
+			<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
+            <div>
 				<input
 					id="friendEmail"
 					name="friendEmail"
@@ -151,7 +152,26 @@
 					Add Friend
 				</button>
 			</div>
+            <hr class="border-blue-400 mt-4">
+            <h2 class="text-center text-lg pt-2 text-blue-400">Friend Requests:</h2>
+            <div class="pb-5">
+            <div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
+            <table class="w-full">
+                <tbody class="divide-grey-800 divide-y">
+                    {#each data.requests[0].requests as request}
+                    <tr>
+				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
+                       <td><button class="p-1 bg-green-400 rounded-md hover:bg-green-700 text-black cursor-pointer">Accept</button></td>
+                       <td><button class="p-1 bg-red-500 rounded-md hover:bg-red-700 text-black cursor-pointer">Deny</button></td>
+				    </tr>
+			        {/each}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
 		</form>
+    
 
 		<!-- 
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
@@ -274,11 +294,8 @@
 			<canvas bind:this={canvasEl}></canvas>
 		</div>
 		<!--friend request display-->
-		<div>
-			{#each data.requests[0].requests as request}
-				{request}
-				<br>
-			{/each}
+		<div class="{displayFriendRequests ? "flex" : "hidden"}">
+			
 		</div>
 	</div>
 </div>
