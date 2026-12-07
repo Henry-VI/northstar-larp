@@ -109,7 +109,7 @@
 						y2="53.8"
 					/><line x1="38.98" y1="46.8" x2="52.98" y2="46.8" />
 				</svg>
-				<p class="mt-[3px]">Add Friend</p>
+				<p class="mt-0.75">Add Friend</p>
 			</button>
 			<button type="button">
 				<span
