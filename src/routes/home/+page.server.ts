@@ -6,8 +6,7 @@ import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
 	if (cookies.get("hackatime_token")) {
-		const tokens = await db.select({ token: users.token }).from(users);
-		tokens[0].token
+		//const tokens = await db.select({ token: users.token }).from(users);
 		//tokens.forEach(async (token) => {
 		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
 			method: "GET",
@@ -79,7 +78,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ request, cookies }) => {
+	addfriend: async ({ request, cookies }) => {
 		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
 			method: "GET",
 			headers: {

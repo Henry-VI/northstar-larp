@@ -132,8 +132,12 @@
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
 		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
+<<<<<<< HEAD
             <!-- Top form: add friend-->
 			<form method="POST" class="px-2">
+=======
+			<form method="POST" class="px-2" action="?/addfriend">
+>>>>>>> aac6dbc0b91fdf411b7af4e478f28b1787791ec5
 				<input
 					id="friendEmail"
 					name="friendEmail"
