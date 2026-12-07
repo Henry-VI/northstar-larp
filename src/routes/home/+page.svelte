@@ -210,7 +210,7 @@
 				</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
-					{#each usersList as user (user.id)}
+					{#each usersList.toSorted((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)) as user (user.id)}
 						<tr class="hover:bg-gray-800/50 transition-colors">
 							<td class="pl-8 max-w-5">{user.rank}</td>
 							<td
