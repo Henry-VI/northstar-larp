@@ -13,7 +13,7 @@
         <div class="p-24 relative flex flex-col items-center text-center">
             <h1 class="origin-center transition-transform duration-300 ease-in-out text-8xl hover:skew-6 text-white pb-10">Larpatime</h1>
             <h2 class="text-xl text-white">The easiest way to flex on your friends about how much you code!</h2>
-            <a href="/login">
+            <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read">
             <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5 cursor-pointer">Log in with Hackatime</button>
             </a>
             <div class="w-fit flex flex-wrap gap-5 items-stretch flex-row ml-auto mr-auto">

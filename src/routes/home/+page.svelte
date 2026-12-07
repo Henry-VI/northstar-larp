@@ -95,7 +95,7 @@
 					height="20px"
 					viewBox="0 0 64 64"
 					xmlns="http://www.w3.org/2000/svg"
-					stroke-width="3"
+					stroke-width="5"
 					stroke="currentColor"
 					fill="none"
 					class="text-sky-500 pr-0.5 mt-0.5 group-hover:text-sky-700"
@@ -109,7 +109,7 @@
 						y2="53.8"
 					/><line x1="38.98" y1="46.8" x2="52.98" y2="46.8" />
 				</svg>
-				<p class="mt-[3px]">Add Friend</p>
+				<p class="mt-0.75">Add Friend</p>
 			</button>
 			<button type="button">
 				<span
@@ -223,6 +223,7 @@
 										highest_hrs) *
 										100}
 									max="100"
+									class="rounded-xl h-2 [&::-webkit-progress-bar]:bg-gray-800 [&::-webkit-progress-value]:bg-blue-400 [&::-moz-progress-bar]:bg-blue-400"
 								></progress>
 							</td>
 							<td
