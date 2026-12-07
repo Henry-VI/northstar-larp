@@ -4,7 +4,7 @@
 	import { enhance } from "$app/forms";
 	import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
 	import addfriend from "#lib/assets/addfriend.svg";
-	let highest_hrs = 0;
+	let highest_hrs = $state(0);
 	interface FriendRow {
 		id: string | number;
 		name: string;
@@ -12,8 +12,8 @@
 		hrs: string | number;
 		friends: string[] | null;
 		streak: number;
+		rank?: number;
 	}
-
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	let showAddFriend = $state(false);
@@ -22,6 +22,16 @@
 	for (const user of usersList) {
 		if (parseInt(String(user.hrs), 10) > highest_hrs) {
 			highest_hrs = parseInt(String(user.hrs));
+		}
+	}
+	const podium: (string | number)[] = [...usersList]
+		.sort((a, b) => Number(b.hrs) - Number(a.hrs))
+		.map((user) => user.id);
+	for (const user of usersList) {
+		for (let i = 0; i < podium.length; i++) {
+			if (podium[i] == user.id) {
+				user.rank = i+1;
+			}
 		}
 	}
 	let canvasEl: HTMLCanvasElement;
@@ -185,27 +195,24 @@
 			</label>
 		{/each}
 	</div> -->
-		<div
-			class="w-full flex-1 min-w-0 overflow-x-auto rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg"
-		>
-			<table class="w-full text-left border-collapse">
-				<thead
-					class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30"
-				>
-					<tr>
-						<th scope="col" class="px-6 py-4">Rank</th>
-						<th scope="col" class="px-6 py-4">Name</th>
-						<th scope="col" class="px-6 py-4 text-right">
-							Hours (7 day total)
-						</th>
-						<th scope="col" class="px-6 py-4">Friends</th>
-						<th scope="col" class="px-6 py-4">Streak</th>
-					</tr>
+		<div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
+  				<table class="w-full text-left">
+				
+				<thead class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30">
+				<tr>
+					<th scope="col" class="px-6 py-4 whitespace-nowrap">Rank</th>
+					<th scope="col" class="px-6 py-4 w-full">Name</th>
+					<th scope="col" class="px-6 py-4 text-center whitespace-nowrap">
+					Hours <br>(7 day total)
+					</th>
+					<th scope="col" class="px-3 py-4 text-center whitespace-nowrap">Friends</th>
+					<th scope="col" class="px-6 py-4 whitespace-nowrap">Streak</th>
+				</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
 					{#each usersList as user (user.id)}
 						<tr class="hover:bg-gray-800/50 transition-colors">
-							<td class="px-8">hi</td>
+							<td class="pl-8 max-w-5">{user.rank}</td>
 							<td
 								class="px-6 py-4 font-medium flex gap-3 flex-col"
 							>
@@ -217,23 +224,31 @@
 									/>
 									<span class="text-lg">{user.name}</span>
 								</span>
-								<progress
-									id="file"
-									value={(parseInt(String(user.hrs)) /
-										highest_hrs) *
-										100}
-									max="100"
-									class="rounded-xl h-2 [&::-webkit-progress-bar]:bg-gray-800 [&::-webkit-progress-value]:bg-blue-400 [&::-moz-progress-bar]:bg-blue-400"
-								></progress>
+								
+								<div class="w-full rounded-full h-2 bg-gray-700">
+									<!-- Progress fill color -->
+									<div class="bg-blue-400 h-2 rounded-full" style="width: {(parseInt(String(user.hrs)) /highest_hrs) *100}%"></div>
+								</div>
 							</td>
 							<td
 								class="px-6 py-4 text-right font-semibold text-green-400"
 							>
 								{user.hrs} hrs
 							</td>
-							<td class="px-6 py-4">{user.friends!.length}</td>
+							<td class="px-6 py-4 text-center">{user.friends!.length}</td>
 							<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
-							<td class="px-6 py-4">{user.streak}</td>
+							<td class="pl-6 pb-4 pt-[31px] flex flex-row gap-1">
+								<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+									<symbol viewBox="0 0 24 24" fill="none" id="svgrepo-529592">
+										<path d="M7.37087 7.99982C8.36197 6.47544 9.34354 4.90951 9.95605 3.37694C10.2157 2.72714 11.0161 2.42181 11.5727 2.84585C14.9439 5.41391 20 10.3781 20 15C20 16.1736 19.8008 17.1655 19.4698 17.9998M5.46561 10.9998C4.61333 12.4537 4 13.8131 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.1071 8.69077 20.6741C8.20479 19.7206 7.73333 18.4893 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1386 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2079 11.1063 15.5975C11.2872 15.8262 11.6241 15.806 11.7828 15.5614C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2163 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0115C14.6438 21.3823 14.9274 21.8853 15.3588 21.751C15.8734 21.5909 16.4265 21.3507 16.9653 21.0115" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+									</symbol>
+									</svg>
+
+									<!-- Visible Icon: Add width and height classes here -->
+									<svg aria-hidden="true" class="w-5 h-5 {user.streak > 0 ? "text-orange-400": "text-gray-500"}">
+									<use href="#svgrepo-529592" />
+									</svg>
+									<span class="text-md {user.streak > 0 ? "text-orange-400": "text-gray-500"}">{user.streak}</span></td>
 						</tr>
 					{:else}
 						<tr>
