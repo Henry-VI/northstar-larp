@@ -127,12 +127,12 @@
 	<hr class="border-blue-400 mx-3 mb-10" />
 
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
-		<form
-			method="POST"
+		<div
 			class="w-screen flex {showAddFriend
 				? 'opacity-100'
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
+			<form method="POST">
 			<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
             <div>
 				<input
@@ -147,30 +147,32 @@
 
 				<button
 					type="submit"
-					class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
+					class="outline-sky-500 text-sky-500 outline-3 text-xs uppercase font-bold px-4 py-2 rounded-lg hover:outline-sky-700 hover:text-sky-700 ml-4 cursor-pointer"
 				>
 					Add Friend
 				</button>
 			</div>
+			</form>
             <hr class="border-blue-400 mt-4">
             <h2 class="text-center text-lg pt-2 text-blue-400">Friend Requests:</h2>
             <div class="pb-5">
             <div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
+			<form method="POST">
             <table class="w-full">
                 <tbody class="divide-grey-800 divide-y">
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1 bg-green-400 rounded-md hover:bg-green-700 text-black cursor-pointer" id="{request}-accept" name="{request}-accept">Accept</button></td>
-                       <td><button class="p-1 bg-red-500 rounded-md hover:bg-red-700 text-black cursor-pointer" id="{request}-deny" name="{request}-deny">Deny</button></td>
+                       <td><button class="p-1 outline-sky-500 outline-3 font-bold text-xs uppercase text-green-500 rounded-md hover:outline-sky-700 hover:text-green-700 cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
+                       <td><button class="p-1 outline-sky-500 outline-3 font-bold text-xs uppercase rounded-md text-red-500 hover:outline-sky-700 hover:text-red-700 cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
             </table>
+		</form>
             </div>
         </div>
         </div>
-		</form>
     
 
 		<!-- 

@@ -99,5 +99,22 @@ export const actions: Actions = {
 		return {
 			success: true
 		}
-	}
+	},
+	accept: async ({ url, cookies }) => {
+		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+			method: "GET",
+			headers: {
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const userData = await userInfo.json()
+		const request = url.searchParams.get('request')
+		await db.update(users).set({ friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${request})` }).where(eq(users.email, userData.emails[0]))
+		await db.update(users).set({ friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${userData.emails[0]})` }).where(eq(users.email, String(request)))
+	},
+
+	deny: async ({ url }) => {
+
+	},
+	
 }
