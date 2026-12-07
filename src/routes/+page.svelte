@@ -1,17 +1,9 @@
-<script>
-    import bg from '#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg';
-</script>
 
 <!-- Made by chase (GGX404) with HATE -->
 <div class="bg-gray-800 h-screen">
-    <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-gray-800">
-    <img 
-            src={bg}
-            alt="Mountain background"
-            class="absolute inset-0 w-full h-full object-cover scale-150 sm:scale-125 md:scale-100 transition-transform duration-300"
-        />
+    <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-black">
         <div class="p-24 relative flex flex-col items-center text-center">
-            <h1 class="origin-center transition-transform duration-300 ease-in-out text-8xl hover:skew-6 text-white pb-10">Larpatime</h1>
+            <div class="tilt-card p-10 [transform-style:preserve-3d]"><h1 class="origin-center tilt-card-content text-8xl text-white transition-transform duration-300 ease-out"><span class="text-blue-400">Larp</span>atime</h1></div>
             <h2 class="text-xl text-white">The easiest way to flex on your friends about how much you code!</h2>
             <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read">
             <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5 cursor-pointer">Log in with Hackatime</button>
@@ -31,7 +23,31 @@
             </div>
             
         </div>
+        <script>
+        const card = document.querySelector('.tilt-card');
+        const content = document.querySelector('.tilt-card-content');
 
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const percentX = (x - centerX) / centerX;
+            const percentY = -((y - centerY) / centerY);
+            card.style.transition = 'none';
+            card.style.transform = `perspective(1000px) rotateY(${percentX * 10}deg) rotateX(${percentY * 10}deg)`;
+            content.style.transform = `translateZ(50px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
+            card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
+            content.style.transform = 'translateZ(0px)';
+        });
+    </script>
 
 </div>
 </div>
