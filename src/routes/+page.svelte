@@ -1,4 +1,8 @@
+<script lang="ts">
+    import type { PageData } from "./$types";
 
+    let data: PageData = $props();
+</script>
 <!-- Made by chase (GGX404) with HATE -->
 <div class="bg-gray-800 h-screen">
     <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-black">
@@ -6,7 +10,7 @@
             <div class="tilt-card p-10 transform-3d"><h1 class="origin-center tilt-card-content text-8xl text-white transition-transform duration-300 ease-out"><span class="text-blue-400">Larp</span>atime</h1></div>
             <h2 class="text-xl text-white">The easiest way to flex on your friends about how much you code!</h2>
             <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read">
-            <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5 cursor-pointer" id="login">Log in with Hackatime</button>
+            <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5 cursor-pointer" id="login">{ (!data.tokenDoesExist) ? "Log in with Hackatime" : "Open Larpatime" }</button>
             </a>
             <div class="w-fit flex flex-wrap gap-5 items-stretch flex-row ml-auto mr-auto">
             <div class="bg-white dark:bg-gray-800 rounded-lg px-6 py-8 shadow-xl ring-gray-900/5 max-w-75 pt-3">

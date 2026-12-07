@@ -122,22 +122,17 @@
 			</button>
 		</div>
 	</div>
-    <hr class="border-blue-400 mx-3 mb-10" />
-    <!-- Main Body-->
+
+	<hr class="border-blue-400 mx-3 mb-10" />
+
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
-		<!-- Friend Popup -->
-        <div
+		<div
 			class="w-screen flex {showAddFriend
 				? 'opacity-100'
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
 		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
-<<<<<<< HEAD
-            <!-- Top form: add friend-->
-			<form method="POST" class="px-2">
-=======
 			<form method="POST" class="px-2" action="?/addfriend">
->>>>>>> aac6dbc0b91fdf411b7af4e478f28b1787791ec5
 				<input
 					id="friendEmail"
 					name="friendEmail"
@@ -157,7 +152,6 @@
 			</form>
             <hr class="border-blue-400 mt-4">
             <h2 class="text-center text-lg pt-2 text-blue-400">Friend Requests:</h2>
-            <!-- Bottom form: Friend requests-->
             <div class="pb-5">
             <div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
 			<form method="POST">
@@ -166,8 +160,8 @@
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1  rounded-md  text-white border  cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
-                       <td><button class="p-1  rounded-md text-white cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
+                       <td><button class="p-1  rounded-md  text-white border  cursor-pointer" formaction="?/accept&request={request}" type="submit">Accept</button></td>
+                       <td><button class="p-1  rounded-md text-white cursor-pointer" formaction="?/deny&request={request}" type="submit">Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
