@@ -9,38 +9,49 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 		const tokens = await db.select({ token: users.token }).from(users);
 		tokens[0].token
 		//tokens.forEach(async (token) => {
-			const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
-				method: "GET",
-				headers: {
-					//"Authorization": "Bearer " + token.token
-					"Authorization": "Bearer " + cookies.get("hackatime_token")
-				}
-			})
-			const hoursInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/hours", {
-				method: "GET",
-				headers: {
-					//"Authorization": "Bearer " + token.token
-					"Authorization": "Bearer " + cookies.get("hackatime_token")
-				}
-			})
-			const streakInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/streak", {
-				method: "GET",
-				headers: {
-					//"Authorization": "Bearer " + token.token
-					"Authorization": "Bearer " + cookies.get("hackatime_token")
-				}
-			})
-			const userData = await userInfo.json()
-			const hoursData = await hoursInfo.json()
-			const streakData = await streakInfo.json()
+		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+			method: "GET",
+			headers: {
+				//"Authorization": "Bearer " + token.token
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const hoursInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/hours", {
+			method: "GET",
+			headers: {
+				//"Authorization": "Bearer " + token.token
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const streakInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/streak", {
+			method: "GET",
+			headers: {
+				//"Authorization": "Bearer " + token.token
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const userData = await userInfo.json()
+		const hoursData = await hoursInfo.json()
+		const streakData = await streakInfo.json()
 
-			// update data
-			await db.update(users).set({ hrs: String((hoursData.total_seconds / 60 / 60).toFixed(2)) }).where(eq(users.email, userData.emails[0]))
-			await db.update(users).set({ streak: streakData.streak_days}).where(eq(users.email, userData.emails[0]))
+		// update data
+		await db.update(users).set({ hrs: String((hoursData.total_seconds / 60 / 60).toFixed(2)) }).where(eq(users.email, userData.emails[0]))
+		await db.update(users).set({ streak: streakData.streak_days }).where(eq(users.email, userData.emails[0]))
 		//})
 	} else {
 		redirect(307, "/login")
 	}
+
+	const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+		method: "GET",
+		headers: {
+			//"Authorization": "Bearer " + token.token
+			"Authorization": "Bearer " + cookies.get("hackatime_token")
+		}
+	})
+	const userData = await userInfo.json()
+	const requests = await db.select({ requests: users.requests }).from(users).where(eq(users.email, userData.emails[0]))
+
 
 	const query = url.searchParams.get('q')?.trim() ?? '';
 
@@ -53,12 +64,14 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 			: await db.select().from(users);
 
 		return {
+			requests: requests,
 			users: rows,
 			query
 		};
 	} catch (err) {
 		console.error('DB LOAD ERROR:', err);
 		return {
+			requests: [],
 			users: [],
 			query
 		};

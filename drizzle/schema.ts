@@ -1,5 +1,5 @@
 import { json } from "drizzle-orm/gel-core";
-import { mysqlTable, primaryKey, unique, int, varchar } from "drizzle-orm/mysql-core"
+import { mysqlTable, primaryKey, unique, int, varchar, text } from "drizzle-orm/mysql-core"
 
 export const users = mysqlTable('users', {
   id: int('id').primaryKey().autoincrement().notNull(),
@@ -8,7 +8,8 @@ export const users = mysqlTable('users', {
   hrs: varchar('hrs', { length: 100 }).notNull(),
   friends: json('friends').$type<string[]>().notNull(),
   streak: int('streak').notNull(),
-  requests: json('requests').$type<string[]>().notNull()
+  requests: json('requests').$type<string[]>().notNull(),
+  token: text('token').notNull()
 },
 (table) => [
 	primaryKey({ columns: [table.id], name: "users_id"}),

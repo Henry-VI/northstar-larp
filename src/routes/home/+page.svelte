@@ -273,5 +273,12 @@
 			</div>
 			<canvas bind:this={canvasEl}></canvas>
 		</div>
+		<!--friend request display-->
+		<div>
+			{#each data.requests[0].requests as request}
+				{request}
+				<br>
+			{/each}
+		</div>
 	</div>
 </div>
