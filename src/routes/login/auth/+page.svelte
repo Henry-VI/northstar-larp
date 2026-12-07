@@ -1,1 +1,1 @@
-hi
+<a href="/home" class="underline text-sky-400">go to main page</a>

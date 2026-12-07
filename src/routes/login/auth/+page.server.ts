@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.js';
 import { users } from '#lib/server/db/schema.js';
 import { eq } from "drizzle-orm";
+import { redirect } from "@sveltejs/kit";
 
 async function doesUserExist(email: string) {
     const result = await db.select()
@@ -95,7 +96,5 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
         createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)), streakData.streak_days)
     }
 
-    return {
-        response: response_data
-    };
+    redirect(308, "/home")
 }
