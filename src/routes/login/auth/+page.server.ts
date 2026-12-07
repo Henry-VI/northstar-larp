@@ -25,7 +25,8 @@ async function createUser(name: string, email: string, hours: string, streak: nu
         email: email ?? "",
         hrs: hours ?? "0",
         friends: [],
-        streak: streak ?? 0
+        streak: streak ?? 0,
+        requests: []
     })
     .$returningId();
 
