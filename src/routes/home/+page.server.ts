@@ -5,6 +5,7 @@ import { db } from '#lib/server/db/index.js';
 import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
+    
 	if (cookies.get("hackatime_token")) {
 		//const tokens = await db.select({ token: users.token }).from(users);
 		//tokens.forEach(async (token) => {
@@ -65,14 +66,16 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 		return {
 			requests: requests,
 			users: rows,
-			query
+			query,
+            userInfo: userData
 		};
 	} catch (err) {
 		console.error('DB LOAD ERROR:', err);
 		return {
 			requests: [],
 			users: [],
-			query
+			query,
+            userInfo: "hi"
 		};
 	}
 };

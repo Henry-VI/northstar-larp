@@ -14,6 +14,7 @@
 		rank?: number;
 		recordingNow?: boolean; // for future implementation
 	}
+    
 	let { data, form }: { data: PageData; form: ActionData } = $props();
     let displayFriendRequests = false;
 	let showAddFriend = $state(false);
@@ -30,7 +31,7 @@
 	);
 
 	let canvasEl: HTMLCanvasElement;
-
+    // get user's name
 	$effect(() => {
 		if (!canvasEl) return;
 
@@ -132,12 +133,7 @@
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
 		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
-<<<<<<< HEAD
-            <!-- Top form: add friend-->
-			<form method="POST" class="px-2">
-=======
 			<form method="POST" class="px-2" action="?/addfriend">
->>>>>>> aac6dbc0b91fdf411b7af4e478f28b1787791ec5
 				<input
 					id="friendEmail"
 					name="friendEmail"
@@ -150,7 +146,7 @@
 
 				<button
 					type="submit"
-					class="bg-green-400 px-4 py-2 rounded-lg hover:bg-green-700 text-black font-medium cursor-pointer"
+					class="b px-4 py-2 rounded-md  text-blue-400 border-2 border-blue-400  cursor-pointer hover:bg-gray-900 uppercase text-md font-bold transition-colors ease-in-out duration-100"
 				>
 					Add Friend
 				</button>
@@ -166,8 +162,8 @@
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1  rounded-md  text-white border  cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
-                       <td><button class="p-1  rounded-md text-white cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
+                       <td><button class="p-1.5  rounded-md  text-blue-400 border-2 border-blue-400  cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/accept?request={request}">Accept</button></td>
+                       <td><button class="p-1.5  rounded-md text-blue-600 border-2 border-blue-600 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/deny?request={request}" >Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
@@ -245,7 +241,7 @@
 										alt={user.name}
 										class="w-8 h-8 rounded-full object-cover"
 									/>
-									<span class="text-lg">{user.name}</span>
+									<span class="text-lg {(user.name)}">{user.name}</span>
 									<!-- Recording implementation (for later) -->
 									<div class="flex-row gap-1 {user.recordingNow == true ? "flex" : "hidden"}"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
   									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>

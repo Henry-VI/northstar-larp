@@ -1,3 +1,6 @@
+<script>
+
+</script>
 
 <!-- Made by chase (GGX404) with HATE -->
 <div class="bg-gray-800 h-screen">
@@ -24,6 +27,7 @@
             
         </div>
         <script>
+        // tilting logo
         const card = document.querySelector('.tilt-card');
         const content = document.querySelector('.tilt-card-content');
 
@@ -51,6 +55,10 @@
             const cookie = document.cookie.match(new RegExp('(^|;\\s*)(' + name + ')=([^;]*)'));
             return cookie ? decodeURIComponent(match[3]) : null;
 
+        }
+        // get cookies
+        const load: PageLoad = async ({ url }) => {
+            
         }
         document.addEventListener("DOMContentLoaded", () => {
             const button = document.getElementById("login");
