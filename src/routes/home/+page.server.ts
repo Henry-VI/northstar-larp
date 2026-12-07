@@ -2,7 +2,6 @@ import { like, eq, sql } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { users } from '#lib/server/db/schema.js';
 import { db } from '#lib/server/db/index.js';
-import { fail } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
 	if (cookies.get("hackatime_token")) {
@@ -59,11 +58,13 @@ export const actions: Actions = {
 		const userData = await userInfo.json()
 		const formData = await request.formData();
 		const friendEmail = String(formData.get('friendEmail') ?? '').trim().toLowerCase();
-		await db.update(users).set({friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${friendEmail})`}).where(eq(users.email, userData.emails[0]))
-		const output = await db.select({friends: users.friends}).from(users)
+		//await db.update(users).set({friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${friendEmail})`}).where(eq(users.email, userData.emails[0]))
+		/*const output = await db.select({friends: users.friends}).from(users)
 		for (let i = 0; i<output.length; i++) {
 			console.log(output[i].friends)
-		}
+		}*/
+		await db.update(users).set({requests: sql`JSON_ARRAY_APPEND(${users.requests}, '$', ${userData.emails[0]})`}).where(eq(users.email, friendEmail))
+
 		return {
 			success: true
 		}

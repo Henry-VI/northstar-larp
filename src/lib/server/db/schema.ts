@@ -6,6 +6,7 @@ export const users = mysqlTable('users', {
   email: varchar('email', { length: 255 }).notNull().unique(),
   hrs: varchar('hrs', { length: 100 }).notNull(),
   friends: json('friends').$type<string[]>().notNull(),
-  streak: int('streak').notNull()
+  streak: int('streak').notNull(),
+  requests: json('requests').$type<string[]>().notNull()
 });
 
