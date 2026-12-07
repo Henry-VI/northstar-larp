@@ -117,6 +117,6 @@ export const actions: Actions = {
 
 	deny: async ({ url }) => {
 
-	},
+	}
 	
 }
