@@ -74,9 +74,8 @@
 </script>
 
 <div class="bg-mist-950 min-h-screen text-fuchsia-50">
-	<div
-		class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center"
-	>
+    <!-- Top banner: Logo, Friends, and Profile link.-->
+	<div class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center">
 		<p class="text-3xl pl-2.5 text-fuchsia-50 font-extrabold">
 			<span class="text-blue-400">Larp</span>atime
 		</p>
@@ -123,16 +122,17 @@
 			</button>
 		</div>
 	</div>
-
-	<hr class="border-blue-400 mx-3 mb-10" />
-
+    <hr class="border-blue-400 mx-3 mb-10" />
+    <!-- Main Body-->
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
-		<div
+		<!-- Friend Popup -->
+        <div
 			class="w-screen flex {showAddFriend
 				? 'opacity-100'
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
 		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
+            <!-- Top form: add friend-->
 			<form method="POST" class="px-2">
 				<input
 					id="friendEmail"
@@ -153,6 +153,7 @@
 			</form>
             <hr class="border-blue-400 mt-4">
             <h2 class="text-center text-lg pt-2 text-blue-400">Friend Requests:</h2>
+            <!-- Bottom form: Friend requests-->
             <div class="pb-5">
             <div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
 			<form method="POST">
@@ -161,19 +162,20 @@
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1 bg-green-400 rounded-md hover:bg-green-700 text-black cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
-                       <td><button class="p-1 bg-red-500 rounded-md hover:bg-red-700 text-black cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
+                       <td><button class="p-1  rounded-md  text-white border  cursor-pointer" formaction="?/accept?request={request}">Accept</button></td>
+                       <td><button class="p-1  rounded-md text-white cursor-pointer" formaction="?/deny?request={request}">Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
             </table>
 			</form>
             </div>
-        </div>    
+        </div>
+
 		</div>
 		</div>
 
-		<!-- 
+	<!-- old theme;
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
 		{#each usersList as user (user.id)}
 			<label
@@ -192,7 +194,7 @@
 						{user.name}
 					</h3>
 					<h1 class="text-red-600">• recording now</h1>
-				</div>
+				<>
 
 				<div
 					class="grid grid-cols-[0fr] opacity-0 pl-0 peer-checked:grid-cols-[1fr] peer-checked:opacity-100 peer-checked:pl-6 transition-all duration-300 ease-out"
@@ -210,7 +212,9 @@
 			</label>
 		{/each}
 	</div> -->
-		<div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
+
+    <!-- Friend Table -->
+	<div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
   				<table class="w-full text-left">
 				
 				<thead class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30">
@@ -283,19 +287,13 @@
 				</tbody>
 			</table>
 		</div>
-		<div
-			class="p-5 pb-7.5 pt-5 flex flex-row justify-between items-center"
-		></div>
+		<!-- Table (Right)-->
 		<div class="flex flex-col">
 			<div class="flex flex-row justify-between">
 				<h2 class="text-start">Your Hours</h2>
 				<h2 class="text-gray-500">24hrs 30m</h2>
 			</div>
 			<canvas bind:this={canvasEl}></canvas>
-		</div>
-		<!--friend request display-->
-		<div class="{displayFriendRequests ? "flex" : "hidden"}">
-			
 		</div>
 	</div>
 </div>
