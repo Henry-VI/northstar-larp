@@ -2,26 +2,44 @@ import { like, eq, sql } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { users } from '#lib/server/db/schema.js';
 import { db } from '#lib/server/db/index.js';
+import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
 	if (cookies.get("hackatime_token")) {
-		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
-			method: "GET",
-			headers: {
-				"Authorization": "Bearer " + cookies.get("hackatime_token")
-			}
-		})
-		const hoursInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/hours", {
-			method: "GET",
-			headers: {
-				"Authorization": "Bearer " + cookies.get("hackatime_token")
-			}
-		})
-		const userData = await userInfo.json()
-		const hoursData = await hoursInfo.json()
+		const tokens = await db.select({ token: users.token }).from(users);
+		tokens[0].token
+		//tokens.forEach(async (token) => {
+			const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+				method: "GET",
+				headers: {
+					//"Authorization": "Bearer " + token.token
+					"Authorization": "Bearer " + cookies.get("hackatime_token")
+				}
+			})
+			const hoursInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/hours", {
+				method: "GET",
+				headers: {
+					//"Authorization": "Bearer " + token.token
+					"Authorization": "Bearer " + cookies.get("hackatime_token")
+				}
+			})
+			const streakInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/streak", {
+				method: "GET",
+				headers: {
+					//"Authorization": "Bearer " + token.token
+					"Authorization": "Bearer " + cookies.get("hackatime_token")
+				}
+			})
+			const userData = await userInfo.json()
+			const hoursData = await hoursInfo.json()
+			const streakData = await streakInfo.json()
 
-		// update data
-		await db.update(users).set({ hrs: String((hoursData.total_seconds / 60 / 60).toFixed(2)) }).where(eq(users.email, userData.emails[0]))
+			// update data
+			await db.update(users).set({ hrs: String((hoursData.total_seconds / 60 / 60).toFixed(2)) }).where(eq(users.email, userData.emails[0]))
+			await db.update(users).set({ streak: streakData.streak_days}).where(eq(users.email, userData.emails[0]))
+		//})
+	} else {
+		redirect(307, "/login")
 	}
 
 	const query = url.searchParams.get('q')?.trim() ?? '';
@@ -63,7 +81,7 @@ export const actions: Actions = {
 		for (let i = 0; i<output.length; i++) {
 			console.log(output[i].friends)
 		}*/
-		await db.update(users).set({requests: sql`JSON_ARRAY_APPEND(${users.requests}, '$', ${userData.emails[0]})`}).where(eq(users.email, friendEmail))
+		await db.update(users).set({ requests: sql`JSON_ARRAY_APPEND(${users.requests}, '$', ${userData.emails[0]})` }).where(eq(users.email, friendEmail))
 
 		return {
 			success: true

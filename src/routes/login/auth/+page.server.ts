@@ -15,7 +15,7 @@ async function doesUserExist(email: string) {
     return result.length > 0;
 }
 
-async function createUser(name: string, email: string, hours: string, streak: number) {
+async function createUser(name: string, email: string, hours: string, streak: number, token: string) {
     console.log(name)
     console.log(email)
     console.log(hours)
@@ -27,7 +27,8 @@ async function createUser(name: string, email: string, hours: string, streak: nu
         hrs: hours ?? "0",
         friends: [],
         streak: streak ?? 0,
-        requests: []
+        requests: [],
+        token: token ?? ""
     })
     .$returningId();
 
@@ -93,7 +94,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 
     if (!(await doesUserExist(userData.emails[0]))) { // bro I'm genuinely gonna kill EVERYONE what the fuck
         console.log("what the fuck????")
-        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)), streakData.streak_days)
+        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)), streakData.streak_days, String(cookies.get("hackatime_token")))
     }
 
     redirect(308, "/home")
