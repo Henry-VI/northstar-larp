@@ -4,7 +4,6 @@
 	import { enhance } from "$app/forms";
 	import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
 	import addfriend from "#lib/assets/addfriend.svg";
-	let highest_hrs = $state(0);
 	interface FriendRow {
 		id: string | number;
 		name: string;
@@ -13,27 +12,23 @@
 		friends: string[] | null;
 		streak: number;
 		rank?: number;
+		recordingNow?: boolean; // for future implementation
 	}
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	let showAddFriend = $state(false);
+	let usersList = $derived(
+			((data.users ?? []) as FriendRow[])
+				.toSorted((a, b) => Number(b.hrs) - Number(a.hrs))
+				.map((user,index) => ({
+						...user,
+						recordingNow: false,
+						rank: index + 1,
+				})))
+	const highest_hrs = $derived(
+		usersList.length > 0 ? parseInt(String(usersList[0].hrs), 10) : 0
+	);
 
-	let usersList = $derived<FriendRow[]>((data.users ?? []) as FriendRow[]);
-	for (const user of usersList) {
-		if (parseInt(String(user.hrs), 10) > highest_hrs) {
-			highest_hrs = parseInt(String(user.hrs));
-		}
-	}
-	const podium: (string | number)[] = [...usersList]
-		.sort((a, b) => Number(b.hrs) - Number(a.hrs))
-		.map((user) => user.id);
-	for (const user of usersList) {
-		for (let i = 0; i < podium.length; i++) {
-			if (podium[i] == user.id) {
-				user.rank = i+1;
-			}
-		}
-	}
 	let canvasEl: HTMLCanvasElement;
 
 	$effect(() => {
@@ -210,9 +205,9 @@
 				</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
-					{#each usersList.toSorted((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)) as user (user.id)}
+					{#each usersList as user (user.id)}
 						<tr class="hover:bg-gray-800/50 transition-colors">
-							<td class="pl-8 max-w-5">{user.rank}</td>
+							<td class="pl-8 max-w-5 {(user.rank ?? 0) == 1 ? "text-amber-300" : (user.rank ?? 0) == 2 ? "text-zinc-300" : (user.rank ?? 0) == 3 ? "text-amber-800" : "text-white"}">{user.rank}</td>
 							<td
 								class="px-6 py-4 font-medium flex gap-3 flex-col"
 							>
@@ -223,6 +218,11 @@
 										class="w-8 h-8 rounded-full object-cover"
 									/>
 									<span class="text-lg">{user.name}</span>
+									<!-- Recording implementation (for later) -->
+									<div class="flex-row gap-1 {user.recordingNow == true ? "flex" : "hidden"}"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>
+									</svg></div><span class="pt-0.75 text-red-500">Making: (insert heartbeat thingy here)</span></div>
+
 								</span>
 								
 								<div class="w-full rounded-full h-2 bg-gray-700">
