@@ -2,8 +2,8 @@
 	import Chart from "chart.js/auto";
 	import type { ActionData, PageData } from "./$types";
 	import { enhance } from "$app/forms";
-	import bg from '#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg';
-	import addfriend from '#lib/assets/addfriend.svg';
+	import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
+	import addfriend from "#lib/assets/addfriend.svg";
 	let highest_hrs = 0;
 	interface FriendRow {
 		id: string | number;
@@ -81,16 +81,35 @@
 				id="toggle-btn"
 				type="button"
 				onclick={() => (showAddFriend = !showAddFriend)}
-				class="px-2 text-black bg-green-400 rounded-md flex flex-row cursor-pointer"
+				class="px-2 outline-sky-500 outline-2 text-sky-500 rounded-md flex flex-row cursor-pointer hover:outline-sky-700 hover:text-sky-700 group uppercase font-bold text-xs"
 			>
-				<img
+				<!--<img
 					src={addfriend}
 					width="20"
 					height="20"
 					alt="add friend"
-					class="pr-0.5"
-				/>
-				Add Friend
+					class="pr-0.5 text-sky-500"
+				/>-->
+				<svg
+					width="20px"
+					height="20px"
+					viewBox="0 0 64 64"
+					xmlns="http://www.w3.org/2000/svg"
+					stroke-width="3"
+					stroke="currentColor"
+					fill="none"
+					class="text-sky-500 pr-0.5 mt-0.5 group-hover:text-sky-700"
+				>
+					<circle cx="29.22" cy="16.28" r="11.14" /><path
+						d="M41.32,35.69c-2.69-1.95-8.34-3.25-12.1-3.25h0A22.55,22.55,0,0,0,6.67,55h29.9"
+					/><circle cx="45.38" cy="46.92" r="11.94" /><line
+						x1="45.98"
+						y1="39.8"
+						x2="45.98"
+						y2="53.8"
+					/><line x1="38.98" y1="46.8" x2="52.98" y2="46.8" />
+				</svg>
+				<p class="mt-[3px]">Add Friend</p>
 			</button>
 			<button type="button">
 				<span
@@ -176,7 +195,9 @@
 					<tr>
 						<th scope="col" class="px-6 py-4">Rank</th>
 						<th scope="col" class="px-6 py-4">Name</th>
-						<th scope="col" class="px-6 py-4 text-right">Hours (7 day total)</th>
+						<th scope="col" class="px-6 py-4 text-right">
+							Hours (7 day total)
+						</th>
 						<th scope="col" class="px-6 py-4">Friends</th>
 						<th scope="col" class="px-6 py-4">Streak</th>
 					</tr>
@@ -209,7 +230,8 @@
 							>
 								{user.hrs} hrs
 							</td>
-							<td class="px-6 py-4">{user.friends!.length}</td> <!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
+							<td class="px-6 py-4">{user.friends!.length}</td>
+							<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
 							<td class="px-6 py-4">{user.streak}</td>
 						</tr>
 					{:else}
