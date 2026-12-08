@@ -2,15 +2,15 @@
     import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
 </script>
 <!-- Made by chase (GGX404) with HATE -->
-<div class="bg-gray-800 h-screen text-white">
-    <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-black p-10">
+<div class="bg-gray-800 min-h-screen xl:h-screen text-white">
+    <div class="mx-auto min-h-screen relative flex flex-col h-full bg-black p-10 items-center">
     <div class="flex flex-row ml-auto gap-10 mr-auto mt-20 flex-wrap">
         <div class="relative flex flex-col text-center">
             <div class="tilt-card p-10 transform-3d"><h1 class="origin-center tilt-card-content text-8xl text-white transition-transform duration-300 ease-out"><span class="text-blue-400">Larp</span>atime</h1></div>
             <h2 class="text-xl text-blue-400 pb-5">Hackatime plugin for competition!</h2>
             
             <div class="text-white text-left text-2xl text-wrap max-w-[580px]">Compete with your friends to get the most hours in hackatime, create custom leagues, and a lot more!</div>
-        <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read" class="text-left items-left">
+        <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read">
         <button class="inline-flex items-center gap-1 py-5 px-10 bg-blue-500 hover:bg-blue-600 text-white transition-colors ease-in-out duration-300 rounded-2xl mt-5 cursor-pointer" id="login">
             <span class="pb-1">Log in with Hackatime</span>
             <svg class="w-8 h-8 text-white" aria-hidden="true" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24">
@@ -42,6 +42,7 @@
 									<img
 										src={bg}
 										class="w-8 h-8 rounded-full object-cover"
+                                        alt="profile"
 									/>
 									<span class="text-lg">Chase</span>
 									<!-- Recording implementation (for later) -->
@@ -75,7 +76,7 @@
 									</svg>
 									<span class="text-md text-orange-400">7</span></td>
 						</tr>
-                        <tr>
+                        <tr class="hover:bg-gray-800/50 transition-colors">
                         <td class="pl-8 max-w-5 text-zinc-300">2</td>
 							<td
 								class="px-6 py-4 font-medium flex gap-3 flex-col"
@@ -84,6 +85,7 @@
 									<img
 										src={bg}
 										class="w-8 h-8 rounded-full object-cover"
+                                        alt="profile"
 									/>
 									<span class="text-lg">Henry</span>
 									<!-- Recording implementation (for later) -->
@@ -117,7 +119,7 @@
 									</svg>
 									<span class="text-md text-orange-400">9</span></td>
                         </tr>
-                        <tr>
+                        <tr class="hover:bg-gray-800/50 transition-colors">
                         <td class="pl-8 max-w-5 text-amber-800">3</td>
 							<td
 								class="px-6 py-4 font-medium flex gap-3 flex-col"
@@ -126,6 +128,7 @@
 									<img
 										src={bg}
 										class="w-8 h-8 rounded-full object-cover"
+                                        alt="profile"
 									/>
 									<span class="text-lg">Gavriil</span>
 									<!-- Recording implementation (for later) -->
@@ -210,5 +213,7 @@
     </script>
 
 </div>
+    <hr class="border-blue-400/60 w-[50%] border-t-2 my-10">
+    <div class="flex flex-row gap-20 text-gray-500/90"><div>1. Connect your <span class="text-blue-400">hackatime</span></div><div>2. <span class="text-blue-400">Join</span> a league or create your own</div><div>3. <span class="text-blue-400">Compete</span> with your friends!</div></div>
 </div>
 </div>
