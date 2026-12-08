@@ -22,6 +22,9 @@
 		if (data.friends[0].friends.includes(data.users.at(i)?.email ?? "")) {
 			myFriendsList.push(data.users.at(i))
 		}
+		if (data.users.at(i)?.email == data.userInfo.emails[0]) {
+			myFriendsList.push(data.users.at(i))
+		}
 	}
 	let usersList = $derived(
 			((myFriendsList ?? []) as FriendRow[])
