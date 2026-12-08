@@ -38,6 +38,14 @@
 		usersList.length > 0 ? parseInt(String(usersList[0].hrs), 10) : 0
 	);
 
+	// svelte-ignore non_reactive_update
+	let you: { id: number; name: string; email: string; hrs: string; friends: string[]; streak: number; requests: string[]; token: string; is_admin: boolean; } | undefined;
+	for (let i = 0; i<data.users.length; i++) {
+		if (data.users.at(i)?.email == data.userInfo.emails[0]) {
+			you = data.users.at(i)
+		}
+	}
+
 	let canvasEl: HTMLCanvasElement;
     // get user's name
 	$effect(() => {
@@ -86,7 +94,7 @@
     <!-- Top banner: Logo, Friends, and Profile link.-->
 	<div class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center">
 		<p class="text-3xl pl-2.5 text-fuchsia-50 font-extrabold">
-			<span class="text-blue-400">Larp</span>atime
+			<span class="text-blue-400">Larp</span>atime {@html (you?.is_admin) ? "<span class='text-red-400 font-bold'>ADMIN</span>" : ""}
 		</p>
 		<!-- svelte-ignore a11y_consider_explicit_label -->
 		<div class="flex items-center gap-5 pr-5">
