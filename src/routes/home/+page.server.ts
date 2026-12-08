@@ -113,10 +113,21 @@ export const actions: Actions = {
 		const request = url.searchParams.get('request')
 		await db.update(users).set({ friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${request})` }).where(eq(users.email, userData.emails[0]))
 		await db.update(users).set({ friends: sql`JSON_ARRAY_APPEND(${users.friends}, '$', ${userData.emails[0]})` }).where(eq(users.email, String(request)))
+		// I HATE SQL I HATE SEQUEL I HATE SQL ADLHFKJFHWKKSDJHF
+		await db.update(users).set({ requests: sql`JSON_REMOVE(${users.requests},JSON_UNQUOTE(JSON_SEARCH(${users.requests}, 'one', ${request})))`}).where(eq(users.email, userData.emails[0]))
 	},
 
-	deny: async ({ url }) => {
-
+	deny: async ({ url, cookies }) => {
+		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+			method: "GET",
+			headers: {
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const userData = await userInfo.json()
+		const request = url.searchParams.get('request')
+		// I HATE SQL I HATE SEQUEL I HATE SQL ADLHFKJFHWKKSDJHF
+		await db.update(users).set({ requests: sql`JSON_REMOVE(${users.requests},JSON_UNQUOTE(JSON_SEARCH(${users.requests}, 'one', ${request})))`}).where(eq(users.email, userData.emails[0]))
 	}
 	
 }

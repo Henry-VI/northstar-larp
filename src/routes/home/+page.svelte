@@ -161,8 +161,8 @@
                     {#each data.requests[0].requests as request}
                     <tr>
 				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1.5  rounded-md  text-blue-400 border-2 border-blue-400  cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/accept?request={request}">Accept</button></td>
-                       <td><button class="p-1.5  rounded-md text-blue-600 border-2 border-blue-600 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/deny?request={request}" >Deny</button></td>
+                       <td><button class="p-1.5  rounded-md  text-blue-400 border-2 border-blue-400  cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/accept&request={request}">Accept</button></td>
+                       <td><button class="p-1.5  rounded-md text-blue-600 border-2 border-blue-600 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/deny&request={request}" >Deny</button></td>
 				    </tr>
 			        {/each}
                 </tbody>
