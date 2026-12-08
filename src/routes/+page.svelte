@@ -1,38 +1,166 @@
-<<<<<<< HEAD
 <script>
-
-</script>
-=======
-<script lang="ts">
-    import type { PageData } from "./$types";
->>>>>>> 852abd65c5d12d91a3e9d95b7bfc3a94984a4b2f
-
-    let data: PageData = $props();
+    import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
 </script>
 <!-- Made by chase (GGX404) with HATE -->
-<div class="bg-gray-800 h-screen">
-    <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-black">
-        <div class="p-24 relative flex flex-col items-center text-center">
+<div class="bg-gray-800 h-screen text-white">
+    <div class="mx-auto overflow-hidden relative flex flex-col h-full bg-black p-10">
+    <div class="flex flex-row ml-auto gap-10 mr-auto mt-20 flex-wrap">
+        <div class="relative flex flex-col text-center">
             <div class="tilt-card p-10 transform-3d"><h1 class="origin-center tilt-card-content text-8xl text-white transition-transform duration-300 ease-out"><span class="text-blue-400">Larp</span>atime</h1></div>
-            <h2 class="text-xl text-white">The easiest way to flex on your friends about how much you code!</h2>
-            <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read">
-            <button class="pt-5 pb-5 pr-10 pl-10 bg-blue-500 hover:bg-blue-600 text-white  transition-colors ease-in-out duration-300 rounded-2xl m-5 cursor-pointer" id="login">{ (!data.tokenDoesExist) ? "Log in with Hackatime" : "Open Larpatime" }</button>
-            </a>
-            <div class="w-fit flex flex-wrap gap-5 items-stretch flex-row ml-auto mr-auto">
-            <div class="bg-white dark:bg-gray-800 rounded-lg px-6 py-8 shadow-xl ring-gray-900/5 max-w-75 pt-3">
-                <h3 class="text-gray-900 dark:text-white mt-5 font-medium tracking-tight text-2xl">Compete with friends</h3>
-                <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm text-wrap">
-                Beat your friends by doing the thing you do every day: <span class="text-xl text-blue-500">coding!</span> <br> What better way to flex then showing that you spend 5 hours making a project in vscode?
-                </p>
-            </div>
-            <div class="bg-white dark:bg-gray-800 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5  max-w-75 pt-3">
-                <h3 class="text-gray-900 dark:text-white mt-5 font-medium tracking-tight text-2xl ">See cool metrics!</h3>
-                <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm ">
-                You (maybe) can see what your friends are coding on, how long they have spent, and what they are working on right now!
-                </p>
-            </div>
+            <h2 class="text-xl text-blue-400 pb-5">Hackatime plugin for competition!</h2>
             
+            <div class="text-white text-left text-2xl text-wrap max-w-[580px]">Compete with your friends to get the most hours in hackatime, create custom leagues, and a lot more!</div>
+        <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read" class="text-left items-left">
+        <button class="inline-flex items-center gap-1 py-5 px-10 bg-blue-500 hover:bg-blue-600 text-white transition-colors ease-in-out duration-300 rounded-2xl mt-5 cursor-pointer" id="login">
+            <span class="pb-1">Log in with Hackatime</span>
+            <svg class="w-8 h-8 text-white" aria-hidden="true" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 12H5m14 0-4 4m4-4-4-4"/>
+            </svg>
+        </button>
+        </a>
         </div>
+        <div class="min-w-112.5 flex-1 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg h-min mt-15">
+            <table class="text-left lg:min-w-150 max-sm:max-w-150 p-5 ">
+				
+				<thead class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30">
+				<tr>
+					<th scope="col" class="px-6 py-4 whitespace-nowrap">Rank</th>
+					<th scope="col" class="px-6 py-4 w-full">Name</th>
+					<th scope="col" class="px-6 py-4 text-center whitespace-nowrap">
+					Hours <br>(7 day total)
+					</th>
+					<th scope="col" class="px-6 py-4 whitespace-nowrap">Streak</th>
+				</tr>
+				</thead>
+				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
+						<tr class="hover:bg-gray-800/50 transition-colors">
+							<td class="pl-8 max-w-5 text-amber-300">1</td>
+							<td
+								class="px-6 py-4 font-medium flex gap-3 flex-col"
+							>
+								<span class="flex flex-row gap-3">
+									<img
+										src={bg}
+										class="w-8 h-8 rounded-full object-cover"
+									/>
+									<span class="text-lg">Chase</span>
+									<!-- Recording implementation (for later) -->
+									<div class="flex-row gap-1 hidden"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>
+									</svg></div><span class="pt-0.75 text-red-500">Making: (insert heartbeat thingy here)</span></div>
+
+								</span>
+								
+								<div class="w-full rounded-full h-2 bg-gray-700">
+									<!-- Progress fill color -->
+									<div class="bg-blue-400 h-2 rounded-full" style="width: 100%"></div>
+								</div>
+							</td>
+							<td
+								class="px-6 py-4 text-right font-semibold text-green-400"
+							>
+								37 hrs
+							</td>
+							<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
+							<td class="pl-6 pb-4 pt-[31px] flex flex-row gap-1">
+								<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+									<symbol viewBox="0 0 24 24" fill="none" id="svgrepo-529592">
+										<path d="M7.37087 7.99982C8.36197 6.47544 9.34354 4.90951 9.95605 3.37694C10.2157 2.72714 11.0161 2.42181 11.5727 2.84585C14.9439 5.41391 20 10.3781 20 15C20 16.1736 19.8008 17.1655 19.4698 17.9998M5.46561 10.9998C4.61333 12.4537 4 13.8131 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.1071 8.69077 20.6741C8.20479 19.7206 7.73333 18.4893 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1386 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2079 11.1063 15.5975C11.2872 15.8262 11.6241 15.806 11.7828 15.5614C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2163 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0115C14.6438 21.3823 14.9274 21.8853 15.3588 21.751C15.8734 21.5909 16.4265 21.3507 16.9653 21.0115" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+									</symbol>
+									</svg>
+
+									<!-- Visible Icon: Add width and height classes here -->
+									<svg aria-hidden="true" class="w-5 h-5 text-orange-400">
+									<use href="#svgrepo-529592" />
+									</svg>
+									<span class="text-md text-orange-400">7</span></td>
+						</tr>
+                        <tr>
+                        <td class="pl-8 max-w-5 text-zinc-300">2</td>
+							<td
+								class="px-6 py-4 font-medium flex gap-3 flex-col"
+							>
+								<span class="flex flex-row gap-3">
+									<img
+										src={bg}
+										class="w-8 h-8 rounded-full object-cover"
+									/>
+									<span class="text-lg">Henry</span>
+									<!-- Recording implementation (for later) -->
+									<div class="flex-row gap-1 hidden"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>
+									</svg></div><span class="pt-0.75 text-red-500">Making: (insert heartbeat thingy here)</span></div>
+
+								</span>
+								
+								<div class="w-full rounded-full h-2 bg-gray-700">
+									<!-- Progress fill color -->
+									<div class="bg-blue-400 h-2 rounded-full" style="width: 73%"></div>
+								</div>
+							</td>
+							<td
+								class="px-6 py-4 text-right font-semibold text-green-400"
+							>
+								27 hrs
+							</td>
+							<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
+							<td class="pl-6 pb-4 pt-[31px] flex flex-row gap-1">
+								<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+									<symbol viewBox="0 0 24 24" fill="none" id="svgrepo-529592">
+										<path d="M7.37087 7.99982C8.36197 6.47544 9.34354 4.90951 9.95605 3.37694C10.2157 2.72714 11.0161 2.42181 11.5727 2.84585C14.9439 5.41391 20 10.3781 20 15C20 16.1736 19.8008 17.1655 19.4698 17.9998M5.46561 10.9998C4.61333 12.4537 4 13.8131 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.1071 8.69077 20.6741C8.20479 19.7206 7.73333 18.4893 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1386 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2079 11.1063 15.5975C11.2872 15.8262 11.6241 15.806 11.7828 15.5614C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2163 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0115C14.6438 21.3823 14.9274 21.8853 15.3588 21.751C15.8734 21.5909 16.4265 21.3507 16.9653 21.0115" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+									</symbol>
+									</svg>
+
+									<!-- Visible Icon: Add width and height classes here -->
+									<svg aria-hidden="true" class="w-5 h-5 text-orange-400">
+									<use href="#svgrepo-529592" />
+									</svg>
+									<span class="text-md text-orange-400">9</span></td>
+                        </tr>
+                        <tr>
+                        <td class="pl-8 max-w-5 text-amber-800">3</td>
+							<td
+								class="px-6 py-4 font-medium flex gap-3 flex-col"
+							>
+								<span class="flex flex-row gap-3">
+									<img
+										src={bg}
+										class="w-8 h-8 rounded-full object-cover"
+									/>
+									<span class="text-lg">Gavriil</span>
+									<!-- Recording implementation (for later) -->
+									<div class="flex-row gap-1 hidden"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>
+									</svg></div><span class="pt-0.75 text-red-500">Making: (insert heartbeat thingy here)</span></div>
+
+								</span>
+								
+								<div class="w-full rounded-full h-2 bg-gray-700">
+									<!-- Progress fill color -->
+									<div class="bg-blue-400 h-2 rounded-full" style="width: 48%"></div>
+								</div>
+							</td>
+							<td
+								class="px-6 py-4 text-right font-semibold text-green-400"
+							>
+								18 hrs
+							</td>
+							<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
+							<td class="pl-6 pb-4 pt-[31px] flex flex-row gap-1">
+								<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+									<symbol viewBox="0 0 24 24" fill="none" id="svgrepo-529592">
+										<path d="M7.37087 7.99982C8.36197 6.47544 9.34354 4.90951 9.95605 3.37694C10.2157 2.72714 11.0161 2.42181 11.5727 2.84585C14.9439 5.41391 20 10.3781 20 15C20 16.1736 19.8008 17.1655 19.4698 17.9998M5.46561 10.9998C4.61333 12.4537 4 13.8131 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.1071 8.69077 20.6741C8.20479 19.7206 7.73333 18.4893 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1386 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2079 11.1063 15.5975C11.2872 15.8262 11.6241 15.806 11.7828 15.5614C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2163 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0115C14.6438 21.3823 14.9274 21.8853 15.3588 21.751C15.8734 21.5909 16.4265 21.3507 16.9653 21.0115" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+									</symbol>
+									</svg>
+
+									<!-- Visible Icon: Add width and height classes here -->
+									<svg aria-hidden="true" class="w-5 h-5 text-gray-500">
+									<use href="#svgrepo-529592" />
+									</svg>
+									<span class="text-md text-gray-500">0</span></td>
+                        </tr>
+				</tbody>
+			</table></div>   
         <script>
         // tilting logo
         const card = document.querySelector('.tilt-card');
@@ -64,9 +192,6 @@
 
         }
         // get cookies
-        const load: PageLoad = async ({ url }) => {
-            
-        }
         document.addEventListener("DOMContentLoaded", () => {
             const button = document.getElementById("login");
 
