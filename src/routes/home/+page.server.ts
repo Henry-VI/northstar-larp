@@ -55,17 +55,20 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 
 	const query = url.searchParams.get('q')?.trim() ?? '';
 
+	const friends = await db.select({friends: users.friends}).from(users).where(eq(users.email, userData.emails[0]))
+
 	try {
 		const rows = query
 			? await db
 				.select()
 				.from(users)
-				.where(like(users.friends, `%${query}%`))
+				.where(like(users.name, `%${query}%`))
 			: await db.select().from(users);
 
 		return {
 			requests: requests,
 			users: rows,
+			friends: friends,
 			query,
             userInfo: userData
 		};
@@ -74,6 +77,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 		return {
 			requests: [],
 			users: [],
+			friends: [],
 			query,
             userInfo: "hi"
 		};

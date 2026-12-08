@@ -1,9 +1,7 @@
 <script lang="ts">
 	import Chart from "chart.js/auto";
 	import type { ActionData, PageData } from "./$types";
-	import { enhance } from "$app/forms";
 	import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
-	import addfriend from "#lib/assets/addfriend.svg";
 	interface FriendRow {
 		id: string | number;
 		name: string;
@@ -18,6 +16,12 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
     let displayFriendRequests = false;
 	let showAddFriend = $state(false);
+	
+	for (let i = 0; i<data.users.length; i++) {
+		if (data.users.at(i)?.email ?? "" in data.friends) {
+
+		}
+	}
 	let usersList = $derived(
 			((data.users ?? []) as FriendRow[])
 				.toSorted((a, b) => Number(b.hrs) - Number(a.hrs))
