@@ -258,7 +258,7 @@
 										alt={user.name}
 										class="w-8 h-8 rounded-full object-cover"
 									/>
-									<span class="text-lg {(user.name)}">{user.name}</span>
+									<span class="text-lg {(user.email == data.userInfo.emails[0]) ? "text-blue-500" : ""} {(user.name)}">{user.name} {@html (user.email == data.userInfo.emails[0]) ? "<span class='text-gray-700 font-thin'>(you)</span>" : ""}</span>
 									<!-- Recording implementation (for later) -->
 									<div class="flex-row gap-1 {user.recordingNow == true ? "flex" : "hidden"}"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
   									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>

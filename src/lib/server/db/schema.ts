@@ -1,4 +1,4 @@
-import { mysqlTable, int, varchar, json, text } from 'drizzle-orm/mysql-core';
+import { mysqlTable, int, varchar, json, text, boolean } from 'drizzle-orm/mysql-core';
 
 export const users = mysqlTable('users', {
   id: int('id').primaryKey().autoincrement().notNull(),
@@ -8,6 +8,7 @@ export const users = mysqlTable('users', {
   friends: json('friends').$type<string[]>().notNull(),
   streak: int('streak').notNull(),
   requests: json('requests').$type<string[]>().notNull(),
-  token: text('token').notNull()
+  token: text('token').notNull(),
+  is_admin: boolean('is_admin').notNull()
 });
 

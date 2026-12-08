@@ -28,7 +28,8 @@ async function createUser(name: string, email: string, hours: string, streak: nu
         friends: [],
         streak: streak ?? 0,
         requests: [],
-        token: token ?? ""
+        token: token ?? "",
+        is_admin: false
     })
     .$returningId();
 
