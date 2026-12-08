@@ -17,13 +17,14 @@
     let displayFriendRequests = false;
 	let showAddFriend = $state(false);
 	
+	let myFriendsList: any[] = []
 	for (let i = 0; i<data.users.length; i++) {
-		if (data.users.at(i)?.email ?? "" in data.friends) {
-
+		if (data.friends[0].friends.includes(data.users.at(i)?.email ?? "")) {
+			myFriendsList.push(data.users.at(i))
 		}
 	}
 	let usersList = $derived(
-			((data.users ?? []) as FriendRow[])
+			((myFriendsList ?? []) as FriendRow[])
 				.toSorted((a, b) => Number(b.hrs) - Number(a.hrs))
 				.map((user,index) => ({
 						...user,
