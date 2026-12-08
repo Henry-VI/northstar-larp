@@ -245,6 +245,7 @@
 				</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
+					{#if (data.friends[0].friends.length > 0)}
 					{#each usersList as user (user.id)}
 						<tr class="hover:bg-gray-800/50 transition-colors">
 							<td class="pl-8 max-w-5 {(user.rank ?? 0) == 1 ? "text-amber-300" : (user.rank ?? 0) == 2 ? "text-zinc-300" : (user.rank ?? 0) == 3 ? "text-amber-800" : "text-white"}">{user.rank}</td>
@@ -290,6 +291,7 @@
 									</svg>
 									<span class="text-md {user.streak > 0 ? "text-orange-400": "text-gray-500"}">{user.streak}</span></td>
 						</tr>
+					{/each}
 					{:else}
 						<tr>
 							<td
@@ -299,7 +301,7 @@
 								No friends added yet.
 							</td>
 						</tr>
-					{/each}
+					{/if}
 				</tbody>
 			</table>
 		</div>
