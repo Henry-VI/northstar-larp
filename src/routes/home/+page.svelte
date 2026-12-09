@@ -171,10 +171,10 @@
 			>
 				<!-- tabs -->
 				<div class="w-full **:mx-auto flex mb-4">
-					<div class="text-blue-400 border-b-blue-400 border-b-2 px-4">Friend Requests</div>
-					<div class="text-blue-400 border-b-neutral-500 border-b-0 px-4">Manage Friends</div>
+					<button onclick={() => (tab = 0)}><div class="text-blue-400 border-b-blue-400 {(tab == 0) ? "border-b-2" : "border-b-0"} px-4">Friend Requests</div></button>
+					<button onclick={() => (tab = 1)}><div class="text-blue-400 border-b-blue-400 {(tab == 1) ? "border-b-2" : "border-b-0"} px-4">Manage Friends</div></button>
 				</div>
-				<div class={tab == 0 ? "scale-100" : "scale-0"}>
+				<div class={tab == 0 ? "block" : "hidden"}>
 					<form method="POST" class="px-2" action="?/addfriend">
 						<input
 							id="friendEmail"
@@ -244,6 +244,51 @@
 						</div>
 					</div>
 				</div>
+                <div class="{tab == 1 ? "flex" : "hidden"} h-full">
+                <div
+							class="w-full min-w-[366.967px] overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg"
+						>
+                    <table class="w-full">
+									<tbody class="divide-grey-800 divide-y">
+                                        <!-- Henry please implement the table here! ill format it once doen-->
+										{#each data.requests[0].requests as request}
+											<tr>
+												<td
+													class="py-2 pl-2 overflow-x-hidden max-w-55"
+												>
+													{request}
+												</td>
+												<td>
+													<button
+														class="p-1.5 rounded-md text-blue-400 border-2 border-blue-400 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100"
+														formaction="?/accept&request={request}"
+													>
+														Accept
+													</button>
+												</td>
+												<td>
+													<button
+														class="p-1.5 rounded-md text-blue-600 border-2 border-blue-600 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100"
+														formaction="?/deny&request={request}"
+													>
+														Deny
+													</button>
+												</td>
+											</tr>
+										{:else}
+											<tr>
+												<td
+													colspan="4"
+													class="px-6 py-8 text-center text-gray-500"
+												>
+													No friend requests.
+												</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+                                </div>
+                </div>
 			</div>
 		</div>
 
