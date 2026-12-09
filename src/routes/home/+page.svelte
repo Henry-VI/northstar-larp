@@ -286,7 +286,7 @@
 														class="p-1.5 rounded-md text-blue-400 border-2 border-blue-400 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100"
 														formaction="?/remove&friend={user.email}"
 													>
-														Remove from friends
+														Unfriend
 													</button>
 												</td>
 											</tr>
