@@ -12,42 +12,56 @@
 		rank?: number;
 		recordingNow?: boolean; // for future implementation
 	}
-    
+
 	let { data, form }: { data: PageData; form: ActionData } = $props();
-    let displayFriendRequests = false;
+	let displayFriendRequests = false;
 	let showAddFriend = $state(false);
-	
-	let myFriendsList: any[] = []
-	for (let i = 0; i<data.users.length; i++) {
+	let tab = $state(0);
+
+	let myFriendsList: any[] = [];
+	for (let i = 0; i < data.users.length; i++) {
 		if (data.friends[0].friends.includes(data.users.at(i)?.email ?? "")) {
-			myFriendsList.push(data.users.at(i))
+			myFriendsList.push(data.users.at(i));
 		}
 		if (data.users.at(i)?.email == data.userInfo.emails[0]) {
-			myFriendsList.push(data.users.at(i))
+			myFriendsList.push(data.users.at(i));
 		}
 	}
 	let usersList = $derived(
-			((myFriendsList ?? []) as FriendRow[])
-				.toSorted((a, b) => Number(b.hrs) - Number(a.hrs))
-				.map((user,index) => ({
-						...user,
-						recordingNow: false,
-						rank: index + 1,
-				})))
+		((myFriendsList ?? []) as FriendRow[])
+			.toSorted((a, b) => Number(b.hrs) - Number(a.hrs))
+			.map((user, index) => ({
+				...user,
+				recordingNow: false,
+				rank: index + 1,
+			})),
+	);
 	const highest_hrs = $derived(
-		usersList.length > 0 ? parseInt(String(usersList[0].hrs), 10) : 0
+		usersList.length > 0 ? parseInt(String(usersList[0].hrs), 10) : 0,
 	);
 
 	// svelte-ignore non_reactive_update
-	let you: { id: number; name: string; email: string; hrs: string; friends: string[]; streak: number; requests: string[]; token: string; is_admin: boolean; } | undefined;
-	for (let i = 0; i<data.users.length; i++) {
+	let you:
+		| {
+				id: number;
+				name: string;
+				email: string;
+				hrs: string;
+				friends: string[];
+				streak: number;
+				requests: string[];
+				token: string;
+				is_admin: boolean;
+		  }
+		| undefined;
+	for (let i = 0; i < data.users.length; i++) {
 		if (data.users.at(i)?.email == data.userInfo.emails[0]) {
-			you = data.users.at(i)
+			you = data.users.at(i);
 		}
 	}
 
 	let canvasEl: HTMLCanvasElement;
-    // get user's name
+	// get user's name
 	$effect(() => {
 		if (!canvasEl) return;
 
@@ -91,10 +105,14 @@
 </script>
 
 <div class="bg-mist-950 min-h-screen text-fuchsia-50">
-    <!-- Top banner: Logo, Friends, and Profile link.-->
-	<div class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center">
+	<!-- Top banner: Logo, Friends, and Profile link.-->
+	<div
+		class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center"
+	>
 		<p class="text-3xl pl-2.5 text-fuchsia-50 font-extrabold">
-			<span class="text-blue-400">Larp</span>atime {@html (you?.is_admin) ? "<span class='text-red-400 font-bold'>ADMIN</span>" : ""}
+			<span class="text-blue-400">Larp</span>atime {@html you?.is_admin
+				? "<span class='text-red-400 font-bold'>ADMIN</span>"
+				: ""}
 		</p>
 		<!-- svelte-ignore a11y_consider_explicit_label -->
 		<div class="flex items-center gap-5 pr-5">
@@ -148,58 +166,88 @@
 				? 'opacity-100'
 				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
 		>
-		<div class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400">
-			<form method="POST" class="px-2" action="?/addfriend">
-				<input
-					id="friendEmail"
-					name="friendEmail"
-					type="email"
-					value={form?.friendEmail ?? ""}
-					placeholder="friend@example.com"
-					required
-					class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
-				/>
+			<div
+				class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400"
+			>
+				<!-- tabs -->
+				<div class="w-full **:mx-auto flex mb-4">
+					<div class="text-blue-400 border-b-blue-400 border-b-2 px-4">Friend Requests</div>
+					<div class="text-blue-400 border-b-neutral-500 border-b-0 px-4">Manage Friends</div>
+				</div>
+				<div class={tab == 0 ? "scale-100" : "scale-0"}>
+					<form method="POST" class="px-2" action="?/addfriend">
+						<input
+							id="friendEmail"
+							name="friendEmail"
+							type="email"
+							value={form?.friendEmail ?? ""}
+							placeholder="friend@example.com"
+							required
+							class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"
+						/>
 
-				<button
-					type="submit"
-					class="b px-4 py-2 rounded-md  text-blue-400 border-2 border-blue-400  cursor-pointer hover:bg-gray-900 uppercase text-md font-bold transition-colors ease-in-out duration-100"
-				>
-					Add Friend
-				</button>
-			</form>
-            <hr class="border-blue-400 mt-4">
-            <h2 class="text-center text-lg pt-2 text-blue-400">Friend Requests:</h2>
-            <div class="pb-5">
-            <div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
-			<form method="POST">
-            <table class="w-full">
-                <tbody class="divide-grey-800 divide-y">
-                    {#each data.requests[0].requests as request}
-                    <tr>
-				       <td class="py-2 pl-2 overflow-x-hidden max-w-55">{request}</td>
-                       <td><button class="p-1.5  rounded-md  text-blue-400 border-2 border-blue-400  cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/accept&request={request}">Accept</button></td>
-                       <td><button class="p-1.5  rounded-md text-blue-600 border-2 border-blue-600 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100" formaction="?/deny&request={request}" >Deny</button></td>
-				    </tr>
-					{:else}
-						<tr>
-							<td
-								colspan="4"
-								class="px-6 py-8 text-center text-gray-500"
-							>
-								No friend requests.
-							</td>
-						</tr>
-			        {/each}
-                </tbody>
-            </table>
-			</form>
-            </div>
-        </div>
-
+						<button
+							type="submit"
+							class="b px-4 py-2 rounded-md text-blue-400 border-2 border-blue-400 cursor-pointer hover:bg-gray-900 uppercase text-md font-bold transition-colors ease-in-out duration-100"
+						>
+							Add Friend
+						</button>
+					</form>
+					<hr class="border-blue-400 mt-4" />
+					<h2 class="text-center text-lg pt-2 text-blue-400">
+						Friend Requests:
+					</h2>
+					<div class="pb-5">
+						<div
+							class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg"
+						>
+							<form method="POST">
+								<table class="w-full">
+									<tbody class="divide-grey-800 divide-y">
+										{#each data.requests[0].requests as request}
+											<tr>
+												<td
+													class="py-2 pl-2 overflow-x-hidden max-w-55"
+												>
+													{request}
+												</td>
+												<td>
+													<button
+														class="p-1.5 rounded-md text-blue-400 border-2 border-blue-400 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100"
+														formaction="?/accept&request={request}"
+													>
+														Accept
+													</button>
+												</td>
+												<td>
+													<button
+														class="p-1.5 rounded-md text-blue-600 border-2 border-blue-600 cursor-pointer hover:bg-gray-900 uppercase text-xs font-bold transition-colors ease-in-out duration-100"
+														formaction="?/deny&request={request}"
+													>
+														Deny
+													</button>
+												</td>
+											</tr>
+										{:else}
+											<tr>
+												<td
+													colspan="4"
+													class="px-6 py-8 text-center text-gray-500"
+												>
+													No friend requests.
+												</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
 		</div>
-		</div>
 
-	<!-- old theme;
+		<!-- old theme;
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
 		{#each usersList as user (user.id)}
 			<label
@@ -237,69 +285,168 @@
 		{/each}
 	</div> -->
 
-    <!-- Friend Table -->
-	<div class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg">
-  				<table class="w-full text-left">
-				
-				<thead class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30">
-				<tr>
-					<th scope="col" class="px-6 py-4 whitespace-nowrap">Rank</th>
-					<th scope="col" class="px-6 py-4 w-full">Name</th>
-					<th scope="col" class="px-6 py-4 text-center whitespace-nowrap">
-					Hours <br>(7 day total)
-					</th>
-					<th scope="col" class="px-3 py-4 text-center whitespace-nowrap">Friends</th>
-					<th scope="col" class="px-6 py-4 whitespace-nowrap">Streak</th>
-				</tr>
+		<!-- Friend Table -->
+		<div
+			class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg"
+		>
+			<table class="w-full text-left">
+				<thead
+					class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30"
+				>
+					<tr>
+						<th scope="col" class="px-6 py-4 whitespace-nowrap">
+							Rank
+						</th>
+						<th scope="col" class="px-6 py-4 w-full">Name</th>
+						<th
+							scope="col"
+							class="px-6 py-4 text-center whitespace-nowrap"
+						>
+							Hours <br />(7 day total)
+						</th>
+						<th
+							scope="col"
+							class="px-3 py-4 text-center whitespace-nowrap"
+						>
+							Friends
+						</th>
+						<th scope="col" class="px-6 py-4 whitespace-nowrap">
+							Streak
+						</th>
+					</tr>
 				</thead>
 				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
-					{#if (data.friends[0].friends.length > 0)}
-					{#each usersList as user (user.id)}
-						<tr class="hover:bg-gray-800/50 transition-colors">
-							<td class="pl-8 max-w-5 {(user.rank ?? 0) == 1 ? "text-amber-300" : (user.rank ?? 0) == 2 ? "text-zinc-300" : (user.rank ?? 0) == 3 ? "text-amber-800" : "text-white"}">{user.rank}</td>
-							<td
-								class="px-6 py-4 font-medium flex gap-3 flex-col"
-							>
-								<span class="flex flex-row gap-3">
-									<img
-										src={bg}
-										alt={user.name}
-										class="w-8 h-8 rounded-full object-cover"
-									/>
-									<span class="text-lg {(user.email == data.userInfo.emails[0]) ? "text-blue-500" : ""} {(user.name)}">{user.name} {@html (user.email == data.userInfo.emails[0]) ? "<span class='text-gray-700 font-thin'>(you)</span>" : ""}</span>
-									<!-- Recording implementation (for later) -->
-									<div class="flex-row gap-1 {user.recordingNow == true ? "flex" : "hidden"}"><div class="pt-1.25"><svg class="w-5 h-5 text-red-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-  									<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"/>
-									</svg></div><span class="pt-0.75 text-red-500">Making: (insert heartbeat thingy here)</span></div>
+					{#if data.friends[0].friends.length > 0}
+						{#each usersList as user (user.id)}
+							<tr class="hover:bg-gray-800/50 transition-colors">
+								<td
+									class="pl-8 max-w-5 {(user.rank ?? 0) == 1
+										? 'text-amber-300'
+										: (user.rank ?? 0) == 2
+											? 'text-zinc-300'
+											: (user.rank ?? 0) == 3
+												? 'text-amber-800'
+												: 'text-white'}"
+								>
+									{user.rank}
+								</td>
+								<td
+									class="px-6 py-4 font-medium flex gap-3 flex-col"
+								>
+									<span class="flex flex-row gap-3">
+										<img
+											src={bg}
+											alt={user.name}
+											class="w-8 h-8 rounded-full object-cover"
+										/>
+										<span
+											class="text-lg {user.email ==
+											data.userInfo.emails[0]
+												? 'text-blue-500'
+												: ''} {user.name}"
+										>
+											{user.name}
+											{@html user.email ==
+											data.userInfo.emails[0]
+												? "<span class='text-gray-700 font-thin'>(you)</span>"
+												: ""}
+										</span>
+										<!-- Recording implementation (for later) -->
+										<div
+											class="flex-row gap-1 {user.recordingNow ==
+											true
+												? 'flex'
+												: 'hidden'}"
+										>
+											<div class="pt-1.25">
+												<svg
+													class="w-5 h-5 text-red-500"
+													aria-hidden="true"
+													xmlns="http://www.w3.org/2000/svg"
+													width="24"
+													height="24"
+													fill="none"
+													viewBox="0 0 24 24"
+												>
+													<path
+														stroke="currentColor"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														stroke-width="2"
+														d="M14 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Zm7 11-6-2V9l6-2v10Z"
+													/>
+												</svg>
+											</div>
+											<span class="pt-0.75 text-red-500">
+												Making: (insert heartbeat thingy
+												here)
+											</span>
+										</div>
+									</span>
 
-								</span>
-								
-								<div class="w-full rounded-full h-2 bg-gray-700">
-									<!-- Progress fill color -->
-									<div class="bg-blue-400 h-2 rounded-full" style="width: {(parseInt(String(user.hrs)) /highest_hrs) *100}%"></div>
-								</div>
-							</td>
-							<td
-								class="px-6 py-4 text-right font-semibold text-green-400"
-							>
-								{user.hrs} hrs
-							</td>
-							<td class="px-6 py-4 text-center">{user.friends!.length}</td>
-							<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
-							<td class="pl-6 pb-4 pt-[31px] flex flex-row gap-1">
-								<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-									<symbol viewBox="0 0 24 24" fill="none" id="svgrepo-529592">
-										<path d="M7.37087 7.99982C8.36197 6.47544 9.34354 4.90951 9.95605 3.37694C10.2157 2.72714 11.0161 2.42181 11.5727 2.84585C14.9439 5.41391 20 10.3781 20 15C20 16.1736 19.8008 17.1655 19.4698 17.9998M5.46561 10.9998C4.61333 12.4537 4 13.8131 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.1071 8.69077 20.6741C8.20479 19.7206 7.73333 18.4893 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1386 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2079 11.1063 15.5975C11.2872 15.8262 11.6241 15.806 11.7828 15.5614C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2163 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0115C14.6438 21.3823 14.9274 21.8853 15.3588 21.751C15.8734 21.5909 16.4265 21.3507 16.9653 21.0115" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-									</symbol>
+									<div
+										class="w-full rounded-full h-2 bg-gray-700"
+									>
+										<!-- Progress fill color -->
+										<div
+											class="bg-blue-400 h-2 rounded-full"
+											style="width: {(parseInt(
+												String(user.hrs),
+											) /
+												highest_hrs) *
+												100}%"
+										></div>
+									</div>
+								</td>
+								<td
+									class="px-6 py-4 text-right font-semibold text-green-400"
+								>
+									{user.hrs} hrs
+								</td>
+								<td class="px-6 py-4 text-center">
+									{user.friends!.length}
+								</td>
+								<!-- subtract one because I was being very stupid when I set up db and I don't want to touch it anymore -Henry -->
+								<td
+									class="pl-6 pb-4 pt-[31px] flex flex-row gap-1"
+								>
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										style="display:none"
+									>
+										<symbol
+											viewBox="0 0 24 24"
+											fill="none"
+											id="svgrepo-529592"
+										>
+											<path
+												d="M7.37087 7.99982C8.36197 6.47544 9.34354 4.90951 9.95605 3.37694C10.2157 2.72714 11.0161 2.42181 11.5727 2.84585C14.9439 5.41391 20 10.3781 20 15C20 16.1736 19.8008 17.1655 19.4698 17.9998M5.46561 10.9998C4.61333 12.4537 4 13.8131 4 15C4 18.1069 6.24558 20.3088 8.08142 21.3715C8.50204 21.615 8.91147 21.1071 8.69077 20.6741C8.20479 19.7206 7.73333 18.4893 7.73333 17.5C7.73333 16.1286 8.77825 15.0265 9.52461 14.3198C9.71604 14.1386 10.016 14.1414 10.182 14.3462C10.4901 14.7265 10.7982 15.2079 11.1063 15.5975C11.2872 15.8262 11.6241 15.806 11.7828 15.5614C12.7689 14.0418 12.9976 12.1029 13.0507 10.6537C13.0667 10.2163 13.5786 10.0014 13.8721 10.3261C15.1559 11.7465 16.8 14.0494 16.8 16C16.8 17.8159 15.7823 19.7462 14.9019 21.0115C14.6438 21.3823 14.9274 21.8853 15.3588 21.751C15.8734 21.5909 16.4265 21.3507 16.9653 21.0115"
+												stroke="currentColor"
+												stroke-width="1.5"
+												stroke-linecap="round"
+											/>
+										</symbol>
 									</svg>
 
 									<!-- Visible Icon: Add width and height classes here -->
-									<svg aria-hidden="true" class="w-5 h-5 {user.streak > 0 ? "text-orange-400": "text-gray-500"}">
-									<use href="#svgrepo-529592" />
+									<svg
+										aria-hidden="true"
+										class="w-5 h-5 {user.streak > 0
+											? 'text-orange-400'
+											: 'text-gray-500'}"
+									>
+										<use href="#svgrepo-529592" />
 									</svg>
-									<span class="text-md {user.streak > 0 ? "text-orange-400": "text-gray-500"}">{user.streak}</span></td>
-						</tr>
-					{/each}
+									<span
+										class="text-md {user.streak > 0
+											? 'text-orange-400'
+											: 'text-gray-500'}"
+									>
+										{user.streak}
+									</span>
+								</td>
+							</tr>
+						{/each}
 					{:else}
 						<tr>
 							<td
