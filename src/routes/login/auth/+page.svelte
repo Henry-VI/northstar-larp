@@ -1,1 +1,1 @@
-<a href="/home" class="underline text-sky-400">go to main page</a>
+<div class="bg-mist-950 min-h-screen text-fuchsia-50"></div>

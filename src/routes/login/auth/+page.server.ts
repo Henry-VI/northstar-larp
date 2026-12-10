@@ -4,6 +4,7 @@ import { db } from '#lib/server/db/index.js';
 import { users } from '#lib/server/db/schema.js';
 import { eq } from "drizzle-orm";
 import { redirect } from "@sveltejs/kit";
+import type { Actions } from "./$types";
 
 async function doesUserExist(email: string) {
     const result = await db.select()
@@ -20,18 +21,18 @@ async function createUser(name: string, email: string, hours: string, streak: nu
     console.log(email)
     console.log(hours)
     const [result] = await db
-    .insert(users)
-    .values({
-        name: name ?? "",
-        email: email ?? "",
-        hrs: hours ?? "0",
-        friends: [],
-        streak: streak ?? 0,
-        requests: [],
-        token: token ?? "",
-        is_admin: false
-    })
-    .$returningId();
+        .insert(users)
+        .values({
+            name: name ?? "",
+            email: email ?? "",
+            hrs: hours ?? "0",
+            friends: [],
+            streak: streak ?? 0,
+            requests: [],
+            token: token ?? "",
+            is_admin: false
+        })
+        .$returningId();
 
     return result;
 }
@@ -95,8 +96,33 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 
     if (!(await doesUserExist(userData.emails[0]))) { // bro I'm genuinely gonna kill EVERYONE what the fuck
         console.log("what the fuck????")
-        createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds/60/60).toFixed(2)), streakData.streak_days, String(cookies.get("hackatime_token")))
+        // DEBUG REMOVE REMOVE REMOVE BEFORE COMMITTING
+        //userData.github_username = ""
+        // DEBUG REMOVE REMOVE REMOVE
+        if (userData.github_username) {
+            createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds / 60 / 60).toFixed(2)), streakData.streak_days, String(cookies.get("hackatime_token")))
+        }
     }
+    // DEBUG REMOVE REMOVE REMOVE BEFORE COMMITTING
+    //userData.github_username = ""
+    // DEBUG REMOVE REMOVE REMOVE
+    if (userData.github_username) {
+        redirect(308, "/home")
+    }
+}
 
-    redirect(308, "/home")
+
+// yeah I'm not finishing this shit right now lmao
+export const actions: Actions = {
+    default: async ({ url, cookies }) => {
+        const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + cookies.get("hackatime_token")
+            }
+        })
+        const name = url.searchParams.get('name')
+        
+        createUser
+    }
 }
