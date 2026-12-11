@@ -380,7 +380,7 @@
 				<tbody class="divide-y divide-gray-800 text-sm text-fuchsia-50">
 					{#if data.friends[0].friends.length > 0}
 						{#each usersList as user (user.id)}
-							<tr class="hover:bg-gray-800/50 transition-colors">
+							<tr class="{(user.email == data.userInfo.emails[0]) ? "bg-gray-700/50 hover:bg-gray-600/50" : "hover:bg-gray-800/50"} transition-colors">
 								<td
 									class="pl-8 max-w-5 {(user.rank ?? 0) == 1
 										? 'text-amber-300'
@@ -410,7 +410,7 @@
 											{user.name}
 											{@html user.email ==
 											data.userInfo.emails[0]
-												? "<span class='text-gray-700 font-thin'>(you)</span>"
+												? "<span class='text-gray-600 font-thin'>(you)</span>"
 												: ""}
 										</span>
 										<!-- Recording implementation (for later) -->
