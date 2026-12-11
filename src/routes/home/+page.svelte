@@ -158,8 +158,8 @@
 		</div>
 	</div>
 
-	<hr class="border-blue-400 mx-3 mb-10" />
-
+	<hr class="border-blue-400 mx-3 mb-5" />
+    <div class="w-full flex flex-row items-start px-10 pb-5"><h1 class="text-4xl text-blue-400">Hello (user).</h1></div>
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
 		<div
 			class="w-screen flex {showAddFriend
@@ -199,7 +199,6 @@
 						<input
 							id="friendEmail"
 							name="friendEmail"
-							type="email"
 							value={form?.friendEmail ?? ""}
 							placeholder="friend@example.com"
 							required
@@ -217,7 +216,7 @@
 					<h2 class="text-center text-lg pt-2 text-blue-400">
 						Friend Requests:
 					</h2>
-					<div class="pb-5">
+					<div class="">
 						<div
 							class="w-full min-w-0 overflow-hidden rounded-lg border border-blue-400/30 bg-gray-900/60 shadow-lg"
 						>
@@ -382,7 +381,7 @@
 						{#each usersList as user (user.id)}
 							<tr class="hover:bg-gray-800/50 transition-colors">
 								<td
-									class="pl-8 max-w-5 {(user.rank ?? 0) == 1
+									class="pl-8 max-w-5 font-bold text-l {(user.rank ?? 0) == 1
 										? 'text-amber-300'
 										: (user.rank ?? 0) == 2
 											? 'text-zinc-300'
@@ -500,7 +499,7 @@
 										<use href="#svgrepo-529592" />
 									</svg>
 									<span
-										class="text-md {user.streak > 0
+										class="text-md font-bold {user.streak > 0
 											? 'text-orange-400'
 											: 'text-gray-500'}"
 									>
