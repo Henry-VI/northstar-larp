@@ -14,7 +14,7 @@
 <div class="bg-mist-950 text-fuchsia-50 min-h-screen w-full inline-block">
     <div class="{false ? 'hidden' : 'block'} w-full text-center mt-[30vh]">
         <div class="font-bold text-8xl mb-5">Hold on!</div>
-        <form>
+        <form method="POST">
             <label
                 for="name"
                 class="bg-mist-800 mx-auto p-4 rounded-xl w-1/4 block"
