@@ -25,6 +25,7 @@
             <input
                 type="text"
                 id="name"
+                name="name"
                 class="bg-mist-800 focus:outline-none p-4 m-0 rounded-xl"
                 placeholder="Enter a username here..."
                 maxlength="39"

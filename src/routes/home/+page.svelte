@@ -106,8 +106,8 @@
 
 <div class="bg-mist-950 min-h-screen text-fuchsia-50">
 <!-- chase I'm not even trying go have fun fixing this later lmao, -->
-<form method="POST" action="?/changename&name=hi">
-	<input type="text" placeholder="adolf hitler"/>
+<form method="POST" action="?/changename">
+	<input type="text" placeholder="adolf hitler" name="name" required/>
 	<input type="submit" value="that guy stinks">
 </form>
 	<!-- Top banner: Logo, Friends, and Profile link.-->

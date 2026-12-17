@@ -118,7 +118,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 
 // yeah I'm not finishing this shit right now lmao
 export const actions: Actions = {
-    default: async ({ url, cookies }) => {
+    default: async ({ cookies, request }) => {
         const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
             method: "GET",
             headers: {
@@ -140,7 +140,8 @@ export const actions: Actions = {
         const userData = await userInfo.json()
         const hoursData = await hoursInfo.json()
         const streakData = await streakInfo.json()
-        const name = url.searchParams.get('name')
+		const data = await request.formData();
+        const name = data.get('name')
         if (/[a-zA-Z0-9._-]/gm.test(String(name)) && String(name).length < 40) { // hey hey hey what are you tryna pull????
             createUser(String(name), userData.emails[0], String((hoursData.total_seconds / 60 / 60).toFixed(2)), streakData.streak_days, String(cookies.get("hackatime_token")))
             redirect(308, "/home")

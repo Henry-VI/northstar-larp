@@ -148,7 +148,7 @@ export const actions: Actions = {
 		await db.update(users).set({ friends: sql`JSON_REMOVE(${users.friends},JSON_UNQUOTE(JSON_SEARCH(${users.friends}, 'one', ${userData.emails[0]})))`}).where(eq(users.email, String(friend)))
 	},
 
-	changename: async ({ url, cookies }) => {
+	changename: async ({ url, cookies, request }) => {
 		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
 			method: "GET",
 			headers: {
@@ -156,9 +156,10 @@ export const actions: Actions = {
 			}
 		})
 		const userData = await userInfo.json()
-		const new_name = url.searchParams.get('name')
+		const data = await request.formData();
+		const newName = data.get('name')
 		//console.log(new_name)
-		await db.update(users).set({ name: String(new_name) }).where(eq(userData.emails[0], users.email))
+		await db.update(users).set({ name: String(newName) }).where(eq(userData.emails[0], users.email))
 	}
 	
 }
