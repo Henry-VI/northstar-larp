@@ -146,6 +146,19 @@ export const actions: Actions = {
 		// I HATE SQL I HATE SEQUEL I HATE SQL ADLHFKJFHWKKSDJHF
 		await db.update(users).set({ friends: sql`JSON_REMOVE(${users.friends},JSON_UNQUOTE(JSON_SEARCH(${users.friends}, 'one', ${String(friend)})))`}).where(eq(users.email, userData.emails[0]))
 		await db.update(users).set({ friends: sql`JSON_REMOVE(${users.friends},JSON_UNQUOTE(JSON_SEARCH(${users.friends}, 'one', ${userData.emails[0]})))`}).where(eq(users.email, String(friend)))
+	},
+
+	changename: async ({ url, cookies }) => {
+		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
+			method: "GET",
+			headers: {
+				"Authorization": "Bearer " + cookies.get("hackatime_token")
+			}
+		})
+		const userData = await userInfo.json()
+		const new_name = url.searchParams.get('name')
+		//console.log(new_name)
+		await db.update(users).set({ name: String(new_name) }).where(eq(userData.emails[0], users.email))
 	}
 	
 }
