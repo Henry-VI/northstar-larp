@@ -159,7 +159,7 @@
 	</div>
 
 	<hr class="border-blue-400 mx-3 mb-5" />
-    <div class="w-full flex flex-row items-start px-10 pb-5"><h1 class="text-4xl text-blue-400">Hello (user).</h1></div>
+    <div class="w-full flex flex-row items-start px-10 pb-5"><h1 class="text-4xl text-blue-400">Hello {you?.name}.</h1></div>
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
 		<div
 			class="w-screen flex {showAddFriend
