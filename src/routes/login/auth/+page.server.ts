@@ -97,14 +97,14 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     if (!(await doesUserExist(userData.emails[0]))) { // bro I'm genuinely gonna kill EVERYONE what the fuck
         console.log("what the fuck????")
         // DEBUG REMOVE REMOVE REMOVE BEFORE COMMITTING
-        userData.github_username = ""
+        //userData.github_username = ""
         // DEBUG REMOVE REMOVE REMOVE
         if (userData.github_username) {
             createUser(userData.github_username, userData.emails[0], String((hoursData.total_seconds / 60 / 60).toFixed(2)), streakData.streak_days, String(cookies.get("hackatime_token")))
         }
     }
     // DEBUG REMOVE REMOVE REMOVE BEFORE COMMITTING
-    userData.github_username = ""
+    //userData.github_username = ""
     // DEBUG REMOVE REMOVE REMOVE
     if (userData.github_username) {
         redirect(308, "/home")
