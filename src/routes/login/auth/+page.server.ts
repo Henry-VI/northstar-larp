@@ -108,6 +108,10 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     // DEBUG REMOVE REMOVE REMOVE
     if (userData.github_username) {
         redirect(308, "/home")
+    } else {
+        return {
+            hasName: false
+        }
     }
 }
 
@@ -121,8 +125,25 @@ export const actions: Actions = {
                 "Authorization": "Bearer " + cookies.get("hackatime_token")
             }
         })
+        const hoursInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/hours", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + cookies.get("hackatime_token")
+            }
+        })
+        const streakInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/streak", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + cookies.get("hackatime_token")
+            }
+        })
+        const userData = await userInfo.json()
+        const hoursData = await hoursInfo.json()
+        const streakData = await streakInfo.json()
         const name = url.searchParams.get('name')
-        
-        createUser
+        if (/[a-zA-Z0-9._-]/gm.test(String(name)) && String(name).length < 40) { // hey hey hey what are you tryna pull????
+            createUser(String(name), userData.emails[0], String((hoursData.total_seconds / 60 / 60).toFixed(2)), streakData.streak_days, String(cookies.get("hackatime_token")))
+        }
+
     }
 }
