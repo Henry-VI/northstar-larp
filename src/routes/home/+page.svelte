@@ -129,7 +129,7 @@
 					showAddFriend = !showAddFriend;
 					showUserInfo = false;
 				}}
-				class="px-2 outline-sky-500 outline-2 text-sky-500 rounded-md flex flex-row cursor-pointer hover:outline-sky-700 hover:text-sky-700 group uppercase font-bold text-xs"
+				class="px-2 relative outline-sky-500 outline-2 text-sky-500 rounded-md flex flex-row cursor-pointer hover:outline-sky-700 hover:text-sky-700 group uppercase font-bold text-xs"
 			>
 				<!--<img
 					src={addfriend}
@@ -138,6 +138,9 @@
 					alt="add friend"
 					class="pr-0.5 text-sky-500"
 				/>-->
+				{#if you?.requests?.length > 0}
+					<span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500"></span>
+				{/if}
 				<svg
 					width="20px"
 					height="20px"
@@ -157,7 +160,8 @@
 						y2="53.8"
 					/><line x1="38.98" y1="46.8" x2="52.98" y2="46.8" />
 				</svg>
-				<p class="mt-0.75">Friends {@html (you?.requests.length > 0) ? "<span class='text-red-400 group-hover:text-red-800'>(!)</span>" : ""}</p>
+				<!-- {@html (you?.requests.length > 0) ? "<span class='text-red-400 group-hover:text-red-800'>(!)</span>" : ""} -->
+				<p class="mt-0.75">Friends</p>
 			</button>
 			<button
 				type="button"
@@ -605,9 +609,11 @@
 			<canvas bind:this={canvasEl}></canvas>
 		</div>
 	</div>
-	<div class="text-center text-gray-500 mt-24">
+	<div class="text-center text-gray-500 mt-24 fixed bottom-0 left-0 w-full flex flex-row justify-center pb-1 max-md:static">
+	<div>
 		This website is free and open source, and uses the <a href="https://raw.githubusercontent.com/Henry-VI/northstar-larp/refs/heads/main/LICENSE" class="text-blue-400 underline">MIT License</a>.
 		<br>
 		Have questions? Just want to chat? Come join our Slack channel at <a href="https://hackclub.enterprise.slack.com/archives/C0CQW6BJVFS" class="text-blue-400 underline">#larpatime</a>!
+	</div>
 	</div>
 </div>
