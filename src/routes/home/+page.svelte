@@ -69,12 +69,12 @@
 	$effect(() => {
 		if (!canvasEl) return;
 
-		const stats = usersList.map((u) => Number(u.hrs) || 0);
+		const hrs_stats = usersList.map((u) => Number(u.hrs) || 0);
 		const chart = new Chart(canvasEl, {
 			type: "bar",
 			data: {
 				labels:
-					stats.length > 0
+					hrs_stats.length > 0
 						? usersList.map((u) => u.name)
 						: [
 								"Red",
@@ -88,8 +88,8 @@
 					{
 						label: "Hours",
 						data:
-							stats.length > 0
-								? [...$state.snapshot(stats)]
+							hrs_stats.length > 0
+								? [...$state.snapshot(hrs_stats)]
 								: [12, 19, 3, 5, 2, 3],
 						borderWidth: 1,
 					},
@@ -458,7 +458,7 @@
 									: 'hover:bg-gray-800/50'} transition-colors"
 							>
 								<td
-									class="pl-8 max-w-5 font-bold text-l {(user.rank ??
+									class="text-center max-w-5 font-bold text-l {(user.rank ??
 										0) == 1
 										? 'text-amber-300'
 										: (user.rank ?? 0) == 2
@@ -479,7 +479,7 @@
 											class="w-8 h-8 rounded-full object-cover"
 										/>-->
 										<span
-											class="text-lg {user.email ==
+											class="text-lg pl-3 pb-1.5 {user.email ==
 											data.userInfo.emails[0]
 												? 'text-blue-500'
 												: ''} {user.name}"
@@ -524,7 +524,7 @@
 									</span>
 
 									<div
-										class="w-full rounded-full h-2 bg-gray-700"
+										class="w-full rounded-full h-2 bg-gray-700 ml-3"
 									>
 										<!-- Progress fill color -->
 										<div
@@ -601,13 +601,13 @@
 			</table>
 		</div>
 		<!-- Table (Right)-->
-		<div class="flex flex-col">
+		<!-- <div class="flex flex-col">
 			<div class="flex flex-row justify-between">
 				<h2 class="text-start">Your Hours</h2>
 				<h2 class="text-gray-500">24hrs 30m</h2>
 			</div>
 			<canvas bind:this={canvasEl}></canvas>
-		</div>
+		</div> -->
 	</div>
 	<div class="text-center text-gray-500 mt-24 fixed bottom-0 left-0 w-full flex flex-row justify-center pb-1 max-md:static">
 	<div>
