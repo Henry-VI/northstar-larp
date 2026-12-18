@@ -421,7 +421,7 @@
 					class="divide-gray-900 text-blue-400 uppercase text-xs tracking-wider border-b border-blue-400/30"
 				>
 					<tr>
-						<th scope="col" class="px-6 py-4 whitespace-nowrap">
+						<th scope="col" class="px-3 py-4 whitespace-nowrap">
 							Rank
 						</th>
 						<th scope="col" class="px-6 py-4 w-full">Name</th>
@@ -463,14 +463,14 @@
 									{user.rank}
 								</td>
 								<td
-									class="px-6 py-4 font-medium flex gap-3 flex-col"
+									class="px-3 py-4 font-medium flex gap-3 flex-col"
 								>
-									<span class="flex flex-row gap-3">
+									<span class="flex flex-row gap-3"><!--
 										<img
 											src={bg}
 											alt={user.name}
 											class="w-8 h-8 rounded-full object-cover"
-										/>
+										/>-->
 										<span
 											class="text-lg {user.email ==
 											data.userInfo.emails[0]
