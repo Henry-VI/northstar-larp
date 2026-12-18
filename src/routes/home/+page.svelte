@@ -189,6 +189,9 @@
 			{/if}
 		</h1>
 	</div>
+	<div class="ml-16">
+		<a href="/home" class="px-2 outline-sky-500 outline-2 text-sky-500 rounded-md cursor-pointer hover:outline-sky-700 hover:text-sky-700 uppercase font-bold text-xs p-1 mx-auto my-4 inline-block">refresh page</a>
+	</div>
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
 		<div
 			class="w-screen flex {showAddFriend
