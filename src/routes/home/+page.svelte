@@ -157,7 +157,7 @@
 						y2="53.8"
 					/><line x1="38.98" y1="46.8" x2="52.98" y2="46.8" />
 				</svg>
-				<p class="mt-0.75">Friends</p>
+				<p class="mt-0.75">Friends {@html (you?.requests.length > 0) ? "<span class='text-red-400 group-hover:text-red-800'>(!)</span>" : ""}</p>
 			</button>
 			<button
 				type="button"
