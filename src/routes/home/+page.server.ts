@@ -5,7 +5,10 @@ import { db } from '#lib/server/db/index.js';
 import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ url, cookies }) => {
-    
+    let warningHidden = 0
+	if (cookies.get("warning")) {
+		warningHidden = Number(cookies.get("warning"))
+	}
 	if (cookies.get("hackatime_token")) {
 		//const tokens = await db.select({ token: users.token }).from(users);
 		//tokens.forEach(async (token) => {
@@ -70,7 +73,8 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 			users: rows,
 			friends: friends,
 			query,
-            userInfo: userData
+            userInfo: userData,
+			warningHidden: warningHidden
 		};
 	} catch (err) {
 		console.error('DB LOAD ERROR:', err);
@@ -79,7 +83,8 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 			users: [],
 			friends: [],
 			query,
-            userInfo: "hi"
+            userInfo: "hi",
+			warningHidden: warningHidden
 		};
 	}
 };
@@ -148,7 +153,7 @@ export const actions: Actions = {
 		await db.update(users).set({ friends: sql`JSON_REMOVE(${users.friends},JSON_UNQUOTE(JSON_SEARCH(${users.friends}, 'one', ${userData.emails[0]})))`}).where(eq(users.email, String(friend)))
 	},
 
-	changename: async ({ url, cookies, request }) => {
+	changename: async ({ cookies, request }) => {
 		const userInfo = await fetch("https://hackatime.hackclub.com/api/v1/authenticated/me", {
 			method: "GET",
 			headers: {
@@ -160,6 +165,10 @@ export const actions: Actions = {
 		const newName = data.get('name')
 		//console.log(new_name)
 		await db.update(users).set({ name: String(newName) }).where(eq(userData.emails[0], users.email))
+	},
+
+	hidewarning: async ({ cookies }) => {
+		cookies.set("warning", String(1))
 	}
 	
 }

@@ -12,7 +12,6 @@
 		rank?: number;
 		recordingNow?: boolean; // for future implementation
 	}
-
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	let displayFriendRequests = false;
 	let showAddFriend = $state(false);
@@ -108,6 +107,38 @@
 	});
 </script>
 
+{#if data.warningHidden == 0}
+	<div
+		class="bg-black/50 min-h-screen text-fuchsia-50 absolute top-0 left-0 min-w-screen flex items-center"
+	>
+		<div
+			class="mx-auto bg-mist-950 border-blue-400 border rounded-2xl p-4 w-1/3 text-center"
+		>
+			<h1 class="font-bold text-3xl mb-4">⚠️ WARNING ⚠️</h1>
+			<div>
+				This website is currently <em class="font-bold">in beta!</em>
+				Here be dragons. If you find any issues, please report them in
+				the
+				<a
+					href="https://hackclub.enterprise.slack.com/archives/C0CQW6BJVFS"
+					class="text-blue-400 underline"
+				>
+					#larpatime
+				</a> slack channel.
+			</div>
+			<form method="POST">
+				<button
+					formaction="?/hidewarning"
+					type="submit"
+					class="hover:cursor-pointer border-2 border-blue-400 p-2 mt-2 rounded-xl text-xs uppercase font-bold text-blue-400"
+				>
+					Understood.
+				</button>
+			</form>
+		</div>
+	</div>
+{/if}
+
 <div class="bg-mist-950 min-h-screen text-fuchsia-50">
 	<!-- chase I'm not even trying go have fun fixing this later lmao, -->
 
@@ -139,7 +170,9 @@
 					class="pr-0.5 text-sky-500"
 				/>-->
 				{#if you?.requests?.length > 0}
-					<span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500"></span>
+					<span
+						class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500"
+					></span>
 				{/if}
 				<svg
 					width="20px"
@@ -194,7 +227,12 @@
 		</h1>
 	</div>
 	<div class="ml-16">
-		<a href="/home" class="px-2 outline-sky-500 outline-2 text-sky-500 rounded-md cursor-pointer hover:outline-sky-700 hover:text-sky-700 uppercase font-bold text-xs p-1 mx-auto my-4 inline-block">refresh page</a>
+		<button
+			onclick={() => {location.reload()}}
+			class="px-2 outline-sky-500 outline-2 text-sky-500 rounded-md cursor-pointer hover:outline-sky-700 hover:text-sky-700 uppercase font-bold text-xs p-1 mx-auto my-4 inline-block"
+		>
+			refresh page
+		</button>
 	</div>
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
 		<div
@@ -472,7 +510,8 @@
 								<td
 									class="px-3 py-4 font-medium flex gap-3 flex-col"
 								>
-									<span class="flex flex-row gap-3"><!--
+									<span class="flex flex-row gap-3">
+										<!--
 										<img
 											src={bg}
 											alt={user.name}
@@ -609,11 +648,24 @@
 			<canvas bind:this={canvasEl}></canvas>
 		</div> -->
 	</div>
-	<div class="text-center text-gray-500 mt-24 fixed bottom-0 left-0 w-full flex flex-row justify-center pb-1 max-md:static">
-	<div>
-		This website is free and open source, and uses the <a href="https://raw.githubusercontent.com/Henry-VI/northstar-larp/refs/heads/main/LICENSE" class="text-blue-400 underline">MIT License</a>.
-		<br>
-		Have questions? Just want to chat? Come join our Slack channel at <a href="https://hackclub.enterprise.slack.com/archives/C0CQW6BJVFS" class="text-blue-400 underline">#larpatime</a>!
-	</div>
+	<div
+		class="text-center text-gray-500 mt-24 fixed bottom-0 left-0 w-full flex flex-row justify-center pb-1 max-md:static"
+	>
+		<div>
+			This website is free and open source, and uses the <a
+				href="https://raw.githubusercontent.com/Henry-VI/northstar-larp/refs/heads/main/LICENSE"
+				class="text-blue-400 underline"
+			>
+				MIT License
+			</a>.
+			<br />
+			Have questions? Just want to chat? Come join our Slack channel at
+			<a
+				href="https://hackclub.enterprise.slack.com/archives/C0CQW6BJVFS"
+				class="text-blue-400 underline"
+			>
+				#larpatime
+			</a>!
+		</div>
 	</div>
 </div>
