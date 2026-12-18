@@ -10,7 +10,7 @@
             <h2 class="text-xl text-blue-400 pb-5">Hackatime plugin for competition!</h2>
             
             <div class="text-white text-left text-2xl text-wrap max-w-[580px]">Compete with your friends to get the most hours in hackatime, create custom leagues, and a lot more!</div>
-        <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=http://localhost:5173/login/auth&amp;response_type=code&amp;scope=profile+read">
+        <a href="https://hackatime.hackclub.com/oauth/authorize?client_id=O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0&amp;redirect_uri=https://larpatime.henryvaniersel.ca/login/auth&amp;response_type=code&amp;scope=profile+read">
         <button class="inline-flex items-center gap-1 py-5 px-10 bg-blue-500 hover:bg-blue-600 text-white transition-colors ease-in-out duration-300 rounded-2xl mt-5 cursor-pointer" id="login">
             <span class="pb-1">Log in with Hackatime</span>
             <svg class="w-8 h-8 text-white" aria-hidden="true" xmlns="http://w3.org" fill="none" viewBox="0 0 24 24">
