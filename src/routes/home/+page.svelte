@@ -17,7 +17,7 @@
 	let displayFriendRequests = false;
 	let showAddFriend = $state(false);
 	let tab = $state(0);
-
+	let showUserInfo = $state(false);
 	let myFriendsList: any[] = [];
 	for (let i = 0; i < data.users.length; i++) {
 		if (data.friends[0].friends.includes(data.users.at(i)?.email ?? "")) {
@@ -37,9 +37,9 @@
 			})),
 	);
 	const highest_hrs = $derived(
-		usersList.length > 0 ? parseInt(String(usersList[0].hrs), 10) : 0,
+		usersList.length > 0 ? Number(String(usersList[0].hrs), 10) : 0,
 	);
-
+	
 	// svelte-ignore non_reactive_update
 	let you:
 		| {
@@ -59,7 +59,9 @@
 			you = data.users.at(i);
 		}
 	}
-
+	const hours_tailing = $derived(
+		usersList.length > 0 && highest_hrs != parseInt(String(you?.hrs)) ? Math.round(((highest_hrs - Number(String(you?.hrs)))) * 100) / 100 : 0,
+	)
 	let canvasEl: HTMLCanvasElement;
 	// get user's name
 	$effect(() => {
@@ -106,10 +108,7 @@
 
 <div class="bg-mist-950 min-h-screen text-fuchsia-50">
 <!-- chase I'm not even trying go have fun fixing this later lmao, -->
-<form method="POST" action="?/changename">
-	<input type="text" placeholder="adolf hitler" name="name" required/>
-	<input type="submit" value="that guy stinks">
-</form>
+
 	<!-- Top banner: Logo, Friends, and Profile link.-->
 	<div
 		class="w-screen h-10 p-2.5 pb-7.5 pt-7.5 bg-mist-950 flex flex-row justify-between items-center"
@@ -124,7 +123,7 @@
 			<button
 				id="toggle-btn"
 				type="button"
-				onclick={() => (showAddFriend = !showAddFriend)}
+				onclick={() => {showAddFriend = !showAddFriend; showUserInfo = false;}}
 				class="px-2 outline-sky-500 outline-2 text-sky-500 rounded-md flex flex-row cursor-pointer hover:outline-sky-700 hover:text-sky-700 group uppercase font-bold text-xs"
 			>
 				<!--<img
@@ -155,7 +154,7 @@
 				</svg>
 				<p class="mt-0.75">Friends</p>
 			</button>
-			<button type="button">
+			<button type="button" onclick={() => {showUserInfo = !showUserInfo; showAddFriend = false; }}>
 				<span
 					class="inline-block w-6 h-6 bg-sky-50 hover:bg-sky-500 mask-[url('src/lib/assets/pfp.svg')] mask-no-repeat mask-center mask-contain"
 				></span>
@@ -164,7 +163,12 @@
 	</div>
 
 	<hr class="border-blue-400 mx-3 mb-5" />
-    <div class="w-full flex flex-row items-start px-10 pb-5"><h1 class="text-4xl text-blue-400">Hello {you?.name}.</h1></div>
+    <div class="w-full flex flex-row items-start px-10 pb-5"><h1 class="text-4xl text-blue-400">Hello {you?.name}. You are 
+	{#if hours_tailing > 0}
+      {Math.floor(hours_tailing)}hrs {Math.round((hours_tailing % 1) * 60)}mins <span class="text-red-400">behind</span> {usersList[0].name}.
+    {:else}
+      <span class="text-blue-200">in the lead</span>.
+    {/if}</h1></div>
 	<div class="w-full px-6 pb-12 flex flex-col lg:flex-row items-start gap-8">
 		<div
 			class="w-screen flex {showAddFriend
@@ -312,6 +316,24 @@
 				</div>
 			</div>
 		</div>
+		<div>
+			<div
+			class="w-screen flex {showUserInfo
+				? 'opacity-100'
+				: 'opacity-0 pointer-events-none'} flex-row-reverse justify-between absolute -left-2 xl:-left-4 top-18 transition-opacity duration-150"
+		><div
+				class="px-3 py-2 bg-black rounded-md flex-col flex border-2 border-blue-400"
+			>
+				<!-- tabs -->
+				<div
+					class="w-full **:mx-auto flex-col flex mb-4 border-b border-neutral-800 **:transition-all"
+				>
+				<span class="mx-auto text-blue-400 mb-2 border-b-blue-400 border-b text-lg">Change Username</span>
+				<form method="POST" action="?/changename">
+	<input type="text" placeholder="New Name" name="name" required class="px-3 py-2 rounded bg-gray-900 text-white border border-gray-700"/>
+	<input type="submit" value="Apply" class="b px-4 py-2 rounded-md text-blue-400 border-2 border-blue-400 cursor-pointer hover:bg-gray-900 uppercase text-md font-bold transition-colors ease-in-out duration-100">
+	</form></div></div></div>
+		</div>
 
 		<!-- old theme;
 	<div class="w-fit flex flex-wrap gap-5 items-stretch flex-row pl-10 pt-7.5">
@@ -456,10 +478,10 @@
 										<!-- Progress fill color -->
 										<div
 											class="bg-blue-400 h-2 rounded-full"
-											style="width: {(parseInt(
+											style="width: {parseFloat(
 												String(user.hrs),
 											) /
-												highest_hrs) *
+												highest_hrs *
 												100}%"
 										></div>
 									</div>
