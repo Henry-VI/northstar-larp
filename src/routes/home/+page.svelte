@@ -2,6 +2,7 @@
 	import Chart from "chart.js/auto";
 	import type { ActionData, PageData } from "./$types";
 	import bg from "#lib/assets/sam-ferrara-1527pjeb6jg-unsplash.jpg";
+	import pfp from "#lib/assets/pfp.svg";
 	interface FriendRow {
 		id: string | number;
 		name: string;
@@ -204,7 +205,8 @@
 				}}
 			>
 				<span
-					class="inline-block w-6 h-6 bg-sky-50 hover:bg-sky-500 mask-[url('src/lib/assets/pfp.svg')] mask-no-repeat mask-center mask-contain hover:cursor-pointer"
+					style='mask-image: url("{pfp}");'
+					class="inline-block w-6 h-6 bg-sky-50 hover:bg-sky-500 mask-no-repeat mask-center mask-contain hover:cursor-pointer"
 				></span>
 			</button>
 		</div>
