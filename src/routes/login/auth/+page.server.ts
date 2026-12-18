@@ -106,7 +106,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     // DEBUG REMOVE REMOVE REMOVE BEFORE COMMITTING
     //userData.github_username = ""
     // DEBUG REMOVE REMOVE REMOVE
-    if (userData.github_username) {
+    if (userData.github_username || await doesUserExist(userData.emails[0])) {
         redirect(308, "/home")
     } else {
         return {

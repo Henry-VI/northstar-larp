@@ -12,7 +12,7 @@
 </script>
 
 <div class="bg-mist-950 text-fuchsia-50 min-h-screen w-full inline-block">
-    <div class="{false ? 'hidden' : 'block'} w-full text-center mt-[30vh]">
+    <div class="{data.hasName ? 'hidden' : 'block'} w-full text-center mt-[30vh]">
         <div class="font-bold text-8xl mb-5">Hold on!</div>
         <form method="POST">
             <label
