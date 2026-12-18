@@ -44,7 +44,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
     const response_object = {
         client_id: "O9UWO1H8cwLTQYz415i56rjlY2ZTw11brn0nTNDGAG0",
         client_secret: HACKATIME_CLIENT_SECRET,
-        redirect_uri: "http://localhost:5173/login/auth",
+        redirect_uri: "https://larpatime.henryvaniersel.ca/login/auth",
         code: code_value,
         grant_type: "authorization_code"
     }
