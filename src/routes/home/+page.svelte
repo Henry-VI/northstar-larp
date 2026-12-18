@@ -602,4 +602,9 @@
 			<canvas bind:this={canvasEl}></canvas>
 		</div>
 	</div>
+	<div class="text-center text-gray-500 mt-24">
+		This website is free and open source, and uses the <a href="https://raw.githubusercontent.com/Henry-VI/northstar-larp/refs/heads/main/LICENSE" class="text-blue-400 underline">MIT License</a>.
+		<br>
+		Have questions? Just want to chat? Come join our Slack channel at <a href="https://hackclub.enterprise.slack.com/archives/C0CQW6BJVFS" class="text-blue-400 underline">#larpatime</a>!
+	</div>
 </div>
