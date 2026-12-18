@@ -11,6 +11,8 @@ Ever got bored of the hackatime leaderboards? Didnt want AI coders and people yo
 No install is necessary! Once we finish, we will publish this to a web page so everyone can use it regardless of platform. Connects directly to your hackatime account.
 
 <h2>Updates:</h2>
+<h4>December 18th, 2026</h4>
+The website is done! Or at least, in beta... very incomplete, and we will not stop working after this point, but we have successfully finished the project.
 <h4>December 8th, 2026</h4>
 <img width="1291" height="529" alt="image" src="https://github.com/user-attachments/assets/ca18bf5b-ac73-444a-b820-908fe6032e80" />
 <img width="1084" height="416" alt="image" src="https://github.com/user-attachments/assets/2eda57ae-566c-4be0-b9d0-a89492452da7" />
