@@ -651,7 +651,7 @@
 		</div> -->
 	</div>
 	<div
-		class="text-center text-gray-500 mt-24 fixed bottom-0 left-0 w-full flex flex-row justify-center pb-1 max-md:static"
+		class="text-center text-gray-500 mt-24"
 	>
 		<div>
 			This website is free and open source, and uses the <a
